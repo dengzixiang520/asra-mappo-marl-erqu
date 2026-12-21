@@ -1,8 +1,8 @@
 # ASRA-MAPPO MARL 执行端状态与复现结果汇总 (`STATUS_AND_RESULTS.md`)
 
 > 协同仓库：`https://github.com/dengzixiang520/asra-mappo-marl-erqu.git`  
-> 角色定位：RTX 4060 Laptop 强化学习实验执行端（基线复现与状态盘点阶段）  
-> 最后更新：2026-12-21
+> 角色定位：RTX 4060 Laptop 强化学习实验执行端（已完成阶段 3：任务 A 验金 + 任务 B 主考场搭建与冒烟验证）  
+> 最后更新：2026-12-21（Stage 3 任务 A & B 完成）
 
 ---
 
@@ -78,13 +78,33 @@ tqdm==4.70.2
 │   └── results/
 │       ├── summary.json                   # 5+5 种子 Seen/Unseen 双 10x10 交叉矩阵
 │       └── tag_srpo_results.png           # 对齐论文二 Fig.3 三联图
-└── hanabi_srpo/
-    ├── hanabi_jaxmarl.py                  # 参考用 JaxMARL 纯 JAX Hanabi 规则源码
-    ├── hanabi_env.py                      # 原生向量化 NumPy 3色3点 Hanabi 环境（~67k steps/s）
-    ├── train_hanabi_srpo.py               # 2p/4p Hanabi IPPO/SRPO（4p 策略共享 + 随机对抗席位）
+├── hanabi_srpo/
+│   ├── hanabi_jaxmarl.py                  # 参考用 JaxMARL 纯 JAX Hanabi 规则源码
+│   ├── hanabi_env.py                      # 原生向量化 NumPy 3色3点 Hanabi 环境（~67k steps/s）
+│   ├── train_hanabi_srpo.py               # 2p/4p Hanabi IPPO/SRPO（4p 策略共享 + 随机对抗席位）
+│   └── results/
+│       ├── summary.json                   # 2p & 4p 各 5+5 种子双 10x10 交叉矩阵
+│       └── hanabi_srpo_results.png        # 对齐论文二 Fig.4/7/8 对比图
+├── asra_validation/                       # [Stage 3 任务 A] KL 反馈拉格朗日自适应 tau_t 验金
+│   ├── adaptive_srpo_overcooked.py        # Overcooked 5x5 自适应 tau_t（6 种子）
+│   ├── adaptive_srpo_tag.py               # Tag simple_tag_v3 自适应 tau_t（A1/A2 各 5 种子）
+│   ├── plot_task_a.py                     # 汇总对比图与机制演化图生成脚本
+│   └── results/
+│       ├── summary.json                   # Overcooked + Tag A1/A2 汇总数据
+│       ├── overcooked_adaptive_summary.json
+│       ├── tag_A1_summary.json / tag_A2_summary.json
+│       ├── *_tau_kl_dynamics.csv          # 每轮 (step, tau_t, actual_kl, target_kl, ep_return)
+│       ├── overcooked_adaptive_comparison.png
+│       ├── tag_adaptive_comparison.png
+│       └── tau_kl_dynamics.png
+└── stage3_sensor_coverage/                # [Stage 3 任务 B] 多移动传感器协同覆盖主考场
+    ├── sensor_coverage_env.py             # 向量化 12x12 栅格环境（支持 N=4/6/8 + 3 个压力测试开关）
+    ├── algorithms.py                      # MAPPO / QMIX / DrIGM-QMIX(TV) / SRPO / ASRA-MAPPO
+    ├── run_smoke.py                       # 5 算法 × 2 种子冒烟基准与 4 工况压力测试脚本
     └── results/
-        ├── summary.json                   # 2p & 4p 各 5+5 种子双 10x10 交叉矩阵
-        └── hanabi_srpo_results.png        # 对齐论文二 Fig.4/7/8 对比图
+        ├── smoke_summary.json             # 完整冒烟指标与训练曲线
+        ├── asra_tau_kl_dynamics.csv       # ASRA-MAPPO 的 tau_t / KL 演化日志
+        └── smoke_comparison.png           # 收敛 + 压力测试 + tau/KL + 4 节点轨迹四联图
 ```
 
 > 所有模型权重（`*.pt`）、论文 PDF（`*.pdf`）、序列化缓存（`*.pkl`）、日志文件（`*.log`）与 `robust-coMARL/results_seeds_*` 均已通过 `.gitignore` 严格排除，未推送至 GitHub。
@@ -233,9 +253,85 @@ d:\erqu\.venv\Scripts\python.exe tag_srpo\train_tag_srpo.py --runner-steps 20000
 
 # 6. 论文二：Hanabi 3c/3r（2p & 4p 双 10x10 交叉，约 21 min）
 d:\erqu\.venv\Scripts\python.exe hanabi_srpo\train_hanabi_srpo.py --num-seeds 5 --total-steps 1000000 --tau 0.01 --ent-coef 0.001 --out-dir hanabi_srpo\results
+
+# 7. Stage 3 任务 A：Adaptive-SRPO 极速验金（Overcooked ~9 min；Tag A1/A2 各 ~27 min）
+d:\erqu\.venv\Scripts\python.exe asra_validation\adaptive_srpo_overcooked.py --num-seeds 6 --total-steps 393216 --kl-start 0.15 --kl-end 0.01 --eta-lam 0.3 --out-dir asra_validation\results
+d:\erqu\.venv\Scripts\python.exe asra_validation\adaptive_srpo_tag.py --tag A1 --num-seeds 5 --total-steps 320000 --kl-start 0.15 --kl-end 0.01 --eta-lam 0.3 --out-dir asra_validation\results
+d:\erqu\.venv\Scripts\python.exe asra_validation\adaptive_srpo_tag.py --tag A2 --num-seeds 5 --total-steps 320000 --kl-start 0.08 --kl-end 0.005 --eta-lam 0.3 --out-dir asra_validation\results
+d:\erqu\.venv\Scripts\python.exe asra_validation\plot_task_a.py
+
+# 8. Stage 3 任务 B：多移动传感器协同覆盖 5 算法冒烟验证（N=4，2 种子，约 35 min）
+d:\erqu\.venv\Scripts\python.exe stage3_sensor_coverage\run_smoke.py --num-agents 4 --total-steps 160000 --seeds 10 20 --out-dir stage3_sensor_coverage\results
 ```
 
 ---
 
-## 6. 下一阶段待命
-当前本地执行端环境与基线数据已整理就绪，等待主控电脑拉取分析后下发下一阶段任务（主考场建模、ASRA-MAPPO 算法实现、自适应风险调度与对比/消融实验）。
+## 6. Stage 3 核心验证结果（任务 A & 任务 B）
+
+> 说明：已按指令**跳过 SustainGym 剩余 8 组 600 回合重跑**，全部结果均在未改动 `overcooked_srpo/` 与 `tag_srpo/` 原有基线的前提下独立保存。
+
+### 6.1 任务 A：Adaptive-SRPO（KL 反馈拉格朗日对偶 $\tau_t$）验金
+
+#### 算法机制
+每轮外部对手更新后计算 `actual_kl = KL(pi_adv || pi_teammate.detach()).mean()`，期望预算 $\delta_{\text{KL}}(t)$ 随进度余弦退火，对偶乘子 $\lambda_t = 1/\tau_t$（$\tau_0=1.0, \lambda \in [0.01, 200.0]$）按 $\log\lambda_{t+1} = \text{clip}(\log\lambda_t + \eta_\lambda(\text{actual\_kl} - \delta_{\text{KL}}(t)))$ 更新。
+
+#### A. Overcooked 5×5（6 种子 `200..205`，`393,216` 步，`kl: 0.15→0.01, eta_lam=0.3`，单组均值 `84.2s`）
+
+| 算法 | TP (Mean ± Std) | CP (Mean ± Std) | 交叉变化 | `FR_delta` | 终态 $\tau_t$ / `actual_kl` |
+| :--- | :---: | :---: | :---: | :---: | :---: |
+| IPPO（参考基线） | `140.4 ± 8.9` | `109.5 ± 30.7` | `-22.0%` | `0.68` | — |
+| SRPO（固定 $\tau=10$，参考） | `197.5 ± 12.1` | `189.6 ± 11.5` | `-4.0%` | `0.56` | `10.0` / — |
+| **Adaptive-SRPO（免调 $\tau$）** | **`142.8 ± 12.2`** | **`141.4 ± 11.7`** | **`-1.0%`** | `0.95` | `2.144` / `0.0222` |
+
+#### B. Tag `simple_tag_v3`（5 种子 `200..204`，`320,000` 步，`eta_lam=0.3`，复用原 `runner_seen/unseen.pt`）
+
+| 评估对象 | 算法 | TP (Mean ± Std) | CP (Mean ± Std) | 交叉变化 | 终态 $\tau_t$ / `actual_kl` |
+| :--- | :--- | :---: | :---: | :---: | :---: |
+| Seen Runner | IPPO（参考） | `11.53 ± 0.67` | `10.92 ± 1.45` | `-5.3%` | — |
+| Seen Runner | SRPO（固定 $\tau=10$，参考） | `7.30 ± 0.30` | `6.93 ± 1.05` | `-5.0%` | `10.0` / — |
+| Seen Runner | Adaptive-SRPO **A1** (`0.15→0.01`) | `6.88 ± 0.53` | `6.84 ± 1.06` | **`-0.6%`** | `3.385` / `0.0362` |
+| Seen Runner | Adaptive-SRPO **A2** (`0.08→0.005`) | `7.07 ± 1.14` | `6.90 ± 1.37` | `-2.3%` | `2.449` / `0.0261` |
+| Unseen Runner | IPPO（参考） | `7.31 ± 1.27` | `7.13 ± 1.36` | `-2.5%` | — |
+| Unseen Runner | SRPO（固定 $\tau=10$，参考） | `3.97 ± 0.66` | `4.16 ± 0.85` | `+4.9%` | `10.0` / — |
+| Unseen Runner | Adaptive-SRPO **A1** (`0.15→0.01`) | `3.65 ± 0.43` | `4.00 ± 0.63` | **`+9.6%`** | `3.385` / `0.0362` |
+| Unseen Runner | Adaptive-SRPO **A2** (`0.08→0.005`) | **`4.23 ± 0.77`** | **`4.42 ± 0.82`** | `+4.4%` | `2.449` / `0.0261` |
+
+* **结果图**：`asra_validation/results/overcooked_adaptive_comparison.png`、`tag_adaptive_comparison.png`、`tau_kl_dynamics.png` | **数据**：`asra_validation/results/summary.json` 及各 `*_tau_kl_dynamics.csv`。
+* **关键机制发现（Stage 4 必看！）**：
+  1. **跨队友稳定性全面达标**：Overcooked 交叉掉点从 `-22.0%` 压至 **`-1.0%`**（CP 标准差 `30.7 → 11.7`）；Tag A1 Seen 掉点压至 **`-0.6%`**，Unseen 方差 `1.36 → 0.63` 且零掉点（`+9.6%`）；Tag A2 在 Unseen 上绝对分（`4.23 / 4.42`）**超越固定 $\tau=10$（`3.97 / 4.16`）**。
+  2. **但当前绝对误差步长 $\eta_\lambda = 0.3$ 存在明显“欠阻尼 / 跟踪过慢”问题**：
+     * Overcooked 仅 48 轮外循环，$\tau_t$ 最多仅升至 `~2.2`（终态 `2.144`，`actual_kl=0.0222` vs 目标 `0.01`），未触达最优 `tau≈10` 区间，因此 TP 停在 `142.8`（未能追上 `197.5`）；
+     * Tag A1/A2 前半程因 `actual_kl < target_kl` 累积松弛将 $\tau_t$ 推高至 `~9.5` / `~4.0`，后半程 `target_kl` 收紧至 `0.01 / 0.005` 后，`0.3 × 0.03 ≈ 0.009`/轮拉回过慢，终态 `actual_kl` 仍比目标高 2.5–5 倍，绝对分尚未拉回 IPPO（`11.53 / 7.13`）水平。
+     * **改进建议**：Stage 4 正式实验改用**相对 KL 误差** `(actual_kl - target_kl) / max(target_kl, 1e-3)` 或放大步长（如 `eta_lam ∈ [2.0, 5.0]`）并限制早期积分累积，使 `actual_kl` 紧贴 $\delta_{\text{KL}}(t)$ 收敛。
+
+---
+
+### 6.2 任务 B：多移动传感器协同覆盖主考场 + 5 算法冒烟验证
+
+#### 环境与算法配置
+* **环境**（`stage3_sensor_coverage/sensor_coverage_env.py`）：12×12 栅格、6 个静态障碍、8 个周期刷新 PoI 目标点，支持一键切换 `num_agents = 4, 6, 8`（实测吞吐：`N=4` `11,986 steps/s`、`N=6` `8,550 steps/s`、`N=8` `6,450 steps/s`）。有限欧氏圆盘视野 $R_s=2$、通信半径 $R_c=4$、5 离散动作、`move_cost=0.18`、`collision_cost=1.0`、`target_reward=1.5`、`explore_reward=0.04`、`respawn_prob=0.08`。内置测试期 3 开关：`dropout_k`、`obs_noise_std`、`cross_play`。
+* **冒烟配置**：`N=4`，`total_steps=160,000`，2 种子（`10, 20`），每项测试评估 `32` 回合。`DrIGM-QMIX(TV)` 使用 `rho=0.2`；`SRPO` 固定 `tau=10.0`；`ASRA-MAPPO` 使用 2 头通信掩码局部注意力（`attn_dim=64`）+ CTDE Critic + `AdaptiveDualTau`（`tau_init=1.0, kl: 0.12→0.01, eta_lam=0.25`）。总运行耗时 `35m10s`（Exit 0）。
+
+#### 4 工况压力测试对比表（2 种子均值）
+
+| 算法 | Normal 回报 | Normal 覆盖率 | 目标捕获 | 碰撞率 | `E_std` | Dropout-1 回报 | Noise 0.2 回报 (覆盖率) | Cross-Play 回报 (掉点) | 单组训练耗时* | 推理耗时* (ms/step) |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| `MAPPO` | `53.88` | `0.712` | `42.86` | `0.0075` | `0.98` | `46.71` | `39.20` (`0.814`) | `51.40` (`-4.6%`) | `269.3s` | `4.387` |
+| `QMIX` | `52.74` | `0.603` | `41.42` | `0.0141` | `1.30` | `42.56` | `34.19` (`0.743`) | `41.55` (`-21.2%`) | `259.5s` | `3.296` |
+| `DrIGM-QMIX(TV)` | **`63.68`** | `0.546` | `49.81` | `0.0203` | `1.20` | **`57.82`** | `34.37` (`0.882`) | **`65.08`** (`+2.2%`) | `345.0s` | `3.397` |
+| `SRPO(tau=10)` | `52.09` | `0.558` | `39.81` | `0.0125` | **`0.78`** | `38.88` | **`44.89`** (`0.692`) | `50.32` (`-3.4%`) | `76.7s` | **`1.010`** |
+| **`ASRA-MAPPO`** | `58.87` | **`0.915`** | **`50.16`** | **`0.0011`** | `1.01` | `47.69` | `40.70` (**`0.896`**) | `52.83` (`-10.3%`) | `65.9s` | `1.514` |
+
+*\* 注：运行中途（`SRPO seed=10: 101.7s → seed=20: 51.6s` 起）笔记本电源/频率状态发生跳变，前 3 组与后 2 组的绝对 wall-clock 训练及推理耗时不可直接跨组当作算法加速比解读，正式实验需统一电源模式并同台重测。*
+
+* **结果图**：`stage3_sensor_coverage/results/smoke_comparison.png` | **数据**：`stage3_sensor_coverage/results/smoke_summary.json`、`asra_tau_kl_dynamics.csv`。
+* **关键观察与 Stage 4 调参建议**：
+  1. **`ASRA-MAPPO` 覆盖率、目标捕获与避碰表现全面领先**：正常工况覆盖率 **`0.915`**（其余仅 `0.546–0.712`）、目标捕获 **`50.16`**（最高）、碰撞率 **`0.0011`**（比 `MAPPO` 低 6.8×、比 `DrIGM-QMIX(TV)` 低 18.5×），噪声 0.2 下仍维持 `0.896` 覆盖率与最高捕获（`45.20`），且轨迹图中 4 节点自然分区覆盖全部 8 个 PoI。
+  2. **净回报与覆盖率解耦现象（奖励塑形待优化）**：`DrIGM-QMIX(TV)` 净回报最高（`63.68`）但覆盖率最低（`0.546`）、噪声崩塌最严重（`63.68 → 34.37`，`-46.0%`）；原因是 `target_reward=1.5` 远高于 `explore_reward=0.04`，使得蹲守刷新目标比大范围巡逻更省 `move_cost=0.18`。Stage 4 正式实验建议适度上调覆盖/探索奖励或引入衰减重访奖励以更贴合覆盖任务目标。
+  3. **同样复现了欠阻尼 $\tau_t$ 跟踪**：`ASRA-MAPPO`（50 轮外循环，`eta_lam=0.25`）终态 $\tau_t$ 仅由 `1.000 → 1.562 → 1.452`（`actual_kl=0.0282` vs 目标 `0.0100`，偏高 2.8×），与任务 A 诊断完全一致。
+  4. **Stage 4 消融必补**：由于 `LocalAttnPolicy` 在相对位置聚合上贡献显著，正式实验需补充 `MAPPO + LocalAttn`（无对抗）与 `ASRA-MAPPO (no Attn)` 两组消融，干净拆解局部注意力与自适应风险厌恶各自增益，并覆盖 $N=4, 6, 8$、5 种子与 Wilcoxon 显著性检验。
+
+---
+
+## 7. 下一阶段待命
+Stage 3 任务 A（验金）与任务 B（主考场搭建 + 5 算法 2 种子冒烟验证）已全部完成并同步。等待主控电脑拉取分析后确认 Stage 4 正式配置（对偶更新步长修正、奖励比例、消融矩阵及 $N=4,6,8$ 全量 5 种子实验）。
