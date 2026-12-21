@@ -30,9 +30,9 @@ def cosine_kl_target(progress: float, kl_start: float, kl_end: float) -> float:
 
 
 class AdaptiveDualTau:
-    """Lagrangian dual multiplier lambda_t = 1 / tau_t driven by KL feedback."""
+    """Lagrangian dual multiplier lambda_t = 1 / tau_t driven by normalized relative KL feedback."""
 
-    def __init__(self, tau_init=1.0, eta_lam=0.2, lam_min=0.01, lam_max=200.0):
+    def __init__(self, tau_init=2.0, eta_lam=0.35, lam_min=0.01, lam_max=500.0):
         self.log_lam_min = math.log(lam_min)
         self.log_lam_max = math.log(lam_max)
         self.log_lam = float(np.clip(math.log(1.0 / tau_init), self.log_lam_min, self.log_lam_max))
@@ -47,9 +47,10 @@ class AdaptiveDualTau:
         return 1.0 / self.lam
 
     def update(self, actual_kl: float, target_kl: float) -> float:
+        rel_err = float(np.clip((actual_kl - target_kl) / max(target_kl, 1e-3), -1.0, 2.0))
         self.log_lam = float(
             np.clip(
-                self.log_lam + self.eta_lam * (actual_kl - target_kl),
+                self.log_lam + self.eta_lam * rel_err,
                 self.log_lam_min,
                 self.log_lam_max,
             )
@@ -115,7 +116,7 @@ def train_one_adaptive_overcooked(
     eta_lam: float,
     ent_coef: float,
     device: torch.device,
-    tau_init: float = 1.0,
+    tau_init: float = 2.0,
     num_envs: int = 64,
     rollout_len: int = 128,
     lr: float = 3e-4,
@@ -140,7 +141,7 @@ def train_one_adaptive_overcooked(
     opt_vs = [torch.optim.Adam(c.parameters(), lr=lr, eps=1e-5) for c in critics]
     opt_advs = [torch.optim.Adam(a.parameters(), lr=lr, eps=1e-5) for a in adv_pis]
 
-    dual = AdaptiveDualTau(tau_init=tau_init, eta_lam=eta_lam, lam_min=0.01, lam_max=200.0)
+    dual = AdaptiveDualTau(tau_init=tau_init, eta_lam=eta_lam, lam_min=0.01, lam_max=500.0)
 
     half_envs = num_envs // 2
     envs_srpo = [
@@ -223,7 +224,9 @@ def main():
     parser.add_argument("--total-steps", type=int, default=400000)
     parser.add_argument("--kl-start", type=float, default=0.15)
     parser.add_argument("--kl-end", type=float, default=0.01)
-    parser.add_argument("--eta-lam", type=float, default=0.2)
+    parser.add_argument("--eta-lam", type=float, default=0.35)
+    parser.add_argument("--tau-init", type=float, default=2.0)
+    parser.add_argument("--prefix", type=str, default="")
     parser.add_argument("--ent-coef", type=float, default=0.1)
     parser.add_argument("--out-dir", type=str, default=r"d:\erqu\asra_validation\results")
     args = parser.parse_args()
@@ -240,7 +243,7 @@ def main():
         pis, logs, fev, dt = train_one_adaptive_overcooked(
             seed=200 + s, total_steps=args.total_steps,
             kl_start=args.kl_start, kl_end=args.kl_end, eta_lam=args.eta_lam,
-            ent_coef=args.ent_coef, device=device,
+            ent_coef=args.ent_coef, device=device, tau_init=args.tau_init,
         )
         agents.append((f"ASRA-{s}", pis[0], pis[1]))
         all_logs.append(logs)
@@ -248,7 +251,7 @@ def main():
         times.append(dt)
 
     # Save CSV dynamics for seed 0 and mean across seeds
-    csv_path = os.path.join(args.out_dir, "overcooked_tau_kl_dynamics.csv")
+    csv_path = os.path.join(args.out_dir, f"{args.prefix}overcooked_tau_kl_dynamics.csv")
     with open(csv_path, "w", newline="", encoding="utf-8") as f:
         w = csv.writer(f)
         w.writerow(["step", "tau_t_mean", "tau_t_std", "actual_kl_mean", "actual_kl_std", "target_kl", "ep_return_mean"])
@@ -294,7 +297,7 @@ def main():
         "baselines_ref": prev,
         "ablation_ref": {k: v["mean_team_reward"] for k, v in abl.items()},
     }
-    out_json = os.path.join(args.out_dir, "overcooked_adaptive_summary.json")
+    out_json = os.path.join(args.out_dir, f"{args.prefix}overcooked_adaptive_summary.json")
     with open(out_json, "w", encoding="utf-8") as f:
         json.dump(res, f, indent=2)
 
@@ -325,7 +328,7 @@ def main():
     ax.grid(axis="y", alpha=0.3)
 
     plt.tight_layout()
-    plot_path = os.path.join(args.out_dir, "overcooked_adaptive_comparison.png")
+    plot_path = os.path.join(args.out_dir, f"{args.prefix}overcooked_adaptive_comparison.png")
     plt.savefig(plot_path, dpi=150)
     plt.close(fig)
     print(f"Saved {plot_path} and {csv_path}", flush=True)

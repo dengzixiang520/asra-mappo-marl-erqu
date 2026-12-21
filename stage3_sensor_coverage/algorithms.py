@@ -28,7 +28,9 @@ def cosine_kl_target(progress: float, kl_start: float, kl_end: float) -> float:
 
 
 class AdaptiveDualTau:
-    def __init__(self, tau_init=1.0, eta_lam=0.25, lam_min=0.01, lam_max=200.0):
+    """Lagrangian dual multiplier lambda_t = 1 / tau_t driven by normalized relative KL feedback."""
+
+    def __init__(self, tau_init=2.0, eta_lam=0.35, lam_min=0.01, lam_max=500.0):
         self.log_lam_min = math.log(lam_min)
         self.log_lam_max = math.log(lam_max)
         self.log_lam = float(np.clip(math.log(1.0 / tau_init), self.log_lam_min, self.log_lam_max))
@@ -43,9 +45,10 @@ class AdaptiveDualTau:
         return 1.0 / self.lam
 
     def update(self, actual_kl: float, target_kl: float) -> float:
+        rel_err = float(np.clip((actual_kl - target_kl) / max(target_kl, 1e-3), -1.0, 2.0))
         self.log_lam = float(
             np.clip(
-                self.log_lam + self.eta_lam * (actual_kl - target_kl),
+                self.log_lam + self.eta_lam * rel_err,
                 self.log_lam_min,
                 self.log_lam_max,
             )
@@ -216,11 +219,12 @@ def train_pg_algo(
     epochs: int = 4,
     mb_size: int = 512,
     fixed_tau: float = 10.0,
+    tau_init: float = 2.0,
     kl_start: float = 0.12,
-    kl_end: float = 0.01,
-    eta_lam: float = 0.25,
+    kl_end: float = 0.005,
+    eta_lam: float = 0.35,
 ):
-    assert algo in ("mappo", "srpo", "asra_mappo")
+    assert algo in ("mappo", "gat_mappo", "srpo", "sr_gat_mappo", "asra_mappo")
     np.random.seed(seed)
     torch.manual_seed(seed)
     if torch.cuda.is_available():
@@ -229,9 +233,9 @@ def train_pg_algo(
     env = env_cls(num_envs=num_envs, num_agents=num_agents, max_steps=100, seed=seed)
     obs_dim, nbr_dim, state_dim, n_actions = env.obs_dim, env.nbr_dim, env.state_dim, env.n_actions
 
-    use_attn = algo == "asra_mappo"
-    use_ctde = algo in ("mappo", "asra_mappo")
-    use_adv = algo in ("srpo", "asra_mappo")
+    use_attn = algo in ("gat_mappo", "sr_gat_mappo", "asra_mappo")
+    use_ctde = algo in ("mappo", "gat_mappo", "sr_gat_mappo", "asra_mappo")
+    use_adv = algo in ("srpo", "sr_gat_mappo", "asra_mappo")
     adaptive_tau = algo == "asra_mappo"
 
     if use_attn:
@@ -249,7 +253,7 @@ def train_pg_algo(
     if use_adv:
         adv_actor.load_state_dict(actor.state_dict())
         opt_adv = torch.optim.Adam(adv_actor.parameters(), lr=lr, eps=1e-5)
-    dual = AdaptiveDualTau(tau_init=1.0, eta_lam=eta_lam) if adaptive_tau else None
+    dual = AdaptiveDualTau(tau_init=tau_init, eta_lam=eta_lam, lam_min=0.01, lam_max=500.0) if adaptive_tau else None
 
     obs, nbr, mask, st = env.reset()
     steps_per_iter = num_envs * rollout_len

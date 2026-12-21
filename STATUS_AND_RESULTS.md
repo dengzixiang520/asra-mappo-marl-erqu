@@ -1,8 +1,8 @@
 # ASRA-MAPPO MARL 执行端状态与复现结果汇总 (`STATUS_AND_RESULTS.md`)
 
 > 协同仓库：`https://github.com/dengzixiang520/asra-mappo-marl-erqu.git`  
-> 角色定位：RTX 4060 Laptop 强化学习实验执行端（已完成阶段 3：任务 A 验金 + 任务 B 主考场搭建与冒烟验证）  
-> 最后更新：2026-12-21（Stage 3 任务 A & B 完成）
+> 角色定位：RTX 4060 Laptop 强化学习实验执行端（已完成阶段 3 v2 修复与二次冒烟复测，待拍板 Stage 4 全量 5 种子）  
+> 最后更新：2026-12-22（Stage 3 v2 完成）
 
 ---
 
@@ -85,26 +85,26 @@ tqdm==4.70.2
 │   └── results/
 │       ├── summary.json                   # 2p & 4p 各 5+5 种子双 10x10 交叉矩阵
 │       └── hanabi_srpo_results.png        # 对齐论文二 Fig.4/7/8 对比图
-├── asra_validation/                       # [Stage 3 任务 A] KL 反馈拉格朗日自适应 tau_t 验金
-│   ├── adaptive_srpo_overcooked.py        # Overcooked 5x5 自适应 tau_t（6 种子）
-│   ├── adaptive_srpo_tag.py               # Tag simple_tag_v3 自适应 tau_t（A1/A2 各 5 种子）
-│   ├── plot_task_a.py                     # 汇总对比图与机制演化图生成脚本
+├── asra_validation/                       # [Stage 3 任务 A] KL 反馈拉格朗日自适应 tau_t 验金（v1 & v2）
+│   ├── adaptive_srpo_overcooked.py        # Overcooked 5x5 自适应 tau_t（支持 --prefix v2_，相对 KL 误差）
+│   ├── adaptive_srpo_tag.py               # Tag simple_tag_v3 自适应 tau_t（支持 --prefix v2_）
+│   ├── plot_task_a.py / plot_task_a_v2.py # v1 & v2 汇总对比图与机制演化图生成脚本
 │   └── results/
-│       ├── summary.json                   # Overcooked + Tag A1/A2 汇总数据
-│       ├── overcooked_adaptive_summary.json
-│       ├── tag_A1_summary.json / tag_A2_summary.json
-│       ├── *_tau_kl_dynamics.csv          # 每轮 (step, tau_t, actual_kl, target_kl, ep_return)
-│       ├── overcooked_adaptive_comparison.png
+│       ├── summary.json / v2_summary.json
+│       ├── overcooked_adaptive_summary.json / v2_overcooked_adaptive_summary.json
+│       ├── tag_A1_summary.json / tag_A2_summary.json / v2_tag_V2_summary.json
+│       ├── *_tau_kl_dynamics.csv / v2_*_tau_kl_dynamics.csv
+│       ├── overcooked_adaptive_comparison.png / v2_overcooked_adaptive_comparison.png
 │       ├── tag_adaptive_comparison.png
-│       └── tau_kl_dynamics.png
-└── stage3_sensor_coverage/                # [Stage 3 任务 B] 多移动传感器协同覆盖主考场
-    ├── sensor_coverage_env.py             # 向量化 12x12 栅格环境（支持 N=4/6/8 + 3 个压力测试开关）
-    ├── algorithms.py                      # MAPPO / QMIX / DrIGM-QMIX(TV) / SRPO / ASRA-MAPPO
-    ├── run_smoke.py                       # 5 算法 × 2 种子冒烟基准与 4 工况压力测试脚本
+│       └── tau_kl_dynamics.png / v2_tau_kl_dynamics.png
+└── stage3_sensor_coverage/                # [Stage 3 任务 B] 多移动传感器动态 AoI 协同覆盖主考场
+    ├── sensor_coverage_env.py             # v2 向量化 12x12 动态 PoI + AoI 周期覆盖环境（支持 N=4/6/8）
+    ├── algorithms.py                      # MAPPO / GAT-MAPPO / DrIGM-QMIX(TV) / SRPO / SR-GAT-MAPPO / ASRA-MAPPO
+    ├── run_smoke.py / run_smoke_v2.py     # v1（5 算法）与 v2（6 算法含双消融 + 统一 1000 步测速）
     └── results/
-        ├── smoke_summary.json             # 完整冒烟指标与训练曲线
-        ├── asra_tau_kl_dynamics.csv       # ASRA-MAPPO 的 tau_t / KL 演化日志
-        └── smoke_comparison.png           # 收敛 + 压力测试 + tau/KL + 4 节点轨迹四联图
+        ├── smoke_summary.json / smoke_v2_summary.json
+        ├── asra_tau_kl_dynamics.csv / asra_v2_tau_kl_dynamics.csv
+        └── smoke_comparison.png / smoke_v2_comparison.png
 ```
 
 > 所有模型权重（`*.pt`）、论文 PDF（`*.pdf`）、序列化缓存（`*.pkl`）、日志文件（`*.log`）与 `robust-coMARL/results_seeds_*` 均已通过 `.gitignore` 严格排除，未推送至 GitHub。
@@ -260,8 +260,14 @@ d:\erqu\.venv\Scripts\python.exe asra_validation\adaptive_srpo_tag.py --tag A1 -
 d:\erqu\.venv\Scripts\python.exe asra_validation\adaptive_srpo_tag.py --tag A2 --num-seeds 5 --total-steps 320000 --kl-start 0.08 --kl-end 0.005 --eta-lam 0.3 --out-dir asra_validation\results
 d:\erqu\.venv\Scripts\python.exe asra_validation\plot_task_a.py
 
-# 8. Stage 3 任务 B：多移动传感器协同覆盖 5 算法冒烟验证（N=4，2 种子，约 35 min）
+# 8. Stage 3 任务 B v1：多移动传感器协同覆盖 5 算法冒烟验证（历史归档）
 d:\erqu\.venv\Scripts\python.exe stage3_sensor_coverage\run_smoke.py --num-agents 4 --total-steps 160000 --seeds 10 20 --out-dir stage3_sensor_coverage\results
+
+# 9. Stage 3 v2 修复复测（相对 KL 误差对偶更新 + AoI 动态覆盖 + 6 组消融与统一测速）
+d:\erqu\.venv\Scripts\python.exe asra_validation\adaptive_srpo_overcooked.py --prefix v2_ --num-seeds 4 --total-steps 393216 --kl-start 0.15 --kl-end 0.01 --eta-lam 0.35 --tau-init 2.0 --out-dir asra_validation\results
+d:\erqu\.venv\Scripts\python.exe asra_validation\adaptive_srpo_tag.py --prefix v2_ --tag V2 --num-seeds 3 --total-steps 320000 --kl-start 0.10 --kl-end 0.002 --eta-lam 0.35 --tau-init 2.0 --out-dir asra_validation\results
+d:\erqu\.venv\Scripts\python.exe asra_validation\plot_task_a_v2.py
+d:\erqu\.venv\Scripts\python.exe stage3_sensor_coverage\run_smoke_v2.py --num-agents 4 --total-steps 160000 --seeds 10 20 --out-dir stage3_sensor_coverage\results
 ```
 
 ---
@@ -333,5 +339,53 @@ d:\erqu\.venv\Scripts\python.exe stage3_sensor_coverage\run_smoke.py --num-agent
 
 ---
 
-## 7. 下一阶段待命
-Stage 3 任务 A（验金）与任务 B（主考场搭建 + 5 算法 2 种子冒烟验证）已全部完成并同步。等待主控电脑拉取分析后确认 Stage 4 正式配置（对偶更新步长修正、奖励比例、消融矩阵及 $N=4,6,8$ 全量 5 种子实验）。
+## 7. Stage 3 v2 精准修复与二次冒烟复测结果
+
+针对 v1 冒烟暴露的两个核心问题完成了统一修复与复测（全部 v1 历史结果均完整保留）：
+1. **修复 1（归一化相对 KL 误差对偶更新）**：`tau_init=2.0, eta_lam=0.35, lam ∈ [0.01, 500.0]`，`rel_err = clip((actual_kl - target_kl) / max(target_kl, 1e-3), -1.0, 2.0)`，更新 `log_lam += eta_lam * rel_err`。
+2. **修复 2（动态 PoI 刷新 + AoI 周期覆盖环境）**：PoI 目标被捕获后仅在当前视野外空闲格随机刷新；引入 `aoi_cooldown=25`（过期重覆盖奖励 `explore_reward=0.13`, `target_reward=1.0`, `move_cost=0.14`, `respawn_prob=0.20`），并在局部观测中加入 5×5 AoI 过期度图与 2×2 区域均值。实测 `N=4` 吞吐 `11,744 steps/s`：**原地站桩仅 `8.91`（`aoi_cov=0.324`, `caps=3.09`）**，随机游走 **`-46.13`**，彻底堵死蹲点刷分漏洞。
+
+### 7.1 任务 A v2：相对 KL 误差追踪复测
+
+| 环境 / 实验 | TP (Mean ± Std) | CP (Mean ± Std) | 交叉变化 | 终态 $\tau_t$ | 终态 `actual_kl` vs 目标 |
+| :--- | :---: | :---: | :---: | :---: | :---: |
+| Overcooked v1（绝对误差，参考） | `142.8 ± 12.2` | `141.4 ± 11.7` | `-1.0%` | `2.144` | `0.0222` vs `0.0100` (`+122%`) |
+| **Overcooked v2（4 种子，`0.15→0.01`）** | **`156.8 ± 16.5`** | **`149.3 ± 11.8`** | **`-4.8%`** | `1.072` | **`0.01021` vs `0.01000` (`+2.1%`)** |
+| Tag Seen IPPO / SRPO($\tau=10$)（参考） | `11.53` / `7.30` | `10.92` / `6.93` | `-5.3%` / `-5.0%` | — | — |
+| **Tag Seen v2（3 种子，`0.10→0.002`）** | `7.30 ± 0.99` | `6.93 ± 1.71` | `-5.1%` | `0.341` | **`0.00192` vs `0.00200` (`-3.9%`)** |
+| Tag Unseen IPPO / SRPO($\tau=10$)（参考） | `7.31` / `3.97` | `7.13` / `4.16` | `-2.5%` / `+4.9%` | — | — |
+| **Tag Unseen v2（3 种子，`0.10→0.002`）** | `3.64 ± 0.53` | `3.58 ± 1.19` | **`-1.7%`** | `0.341` | **`0.00192` vs `0.00200` (`-3.9%`)** |
+
+* **结果图**：`asra_validation/results/v2_tau_kl_dynamics.png`、`v2_overcooked_adaptive_comparison.png` | **数据**：`asra_validation/results/v2_summary.json`、`v2_*_tau_kl_dynamics.csv`。
+* **结论**：归一化相对误差对偶控制**彻底消除欠阻尼**——Overcooked 末期追踪误差仅 `2.1%`（中期主动爬升至 `tau≈10.95`，`TP +14.0`、`CP +7.9` vs v1），Tag 全程紧贴红虚线从 `0.10` 收敛到 `0.00192`。唯一遗留：Tag 无上限放开使前期 `tau_t` 一度冲到 `~70`，在 `320k` 极短步数内过早压低了后期策略探索（`Unseen 3.64` 略低于 v1 A2 的 `4.23`），建议 Stage 4 给 `tau_max` 加合理软上限（如 `lam_min=0.05` → `tau_max=20`）。
+
+### 7.2 任务 B v2：动态 AoI 覆盖 6 组对比与消融 + 统一纯推理测速
+
+配置：`N=4`, `total_steps=160,000`, 2 种子（`10, 20`），每工况评估 `32` 回合。`ASRA-MAPPO`：`kl: 0.12→0.005, tau_init=2.0, eta_lam=0.35`。总运行耗时 `1h21m20s`（Exit 0）。
+
+| 算法 | Normal 回报 | AoI 覆盖率 (`uniq`) | 目标捕获 | 碰撞率 | `E_std` | Dropout-1 (碰撞率) | Noise 0.2 (掉点) | Cross-Play (掉点) | 训练均值* | 统一推理 (ms/step) |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| `MAPPO` | `66.08` | `0.902` (`0.999`) | `71.3` | `0.0015` | `0.91` | **`58.31`** (`0.0156`) | `55.02` (`-16.7%`) | `63.42` (`-4.0%`) | `303.3s` | `2.421` |
+| `GAT-MAPPO` (消融 1) | `67.12` | `0.905` (`1.000`) | `72.6` | `0.0008` | **`0.66`** | `55.83` (`0.0210`) | **`58.74`** (`-12.5%`) | `67.35` (`+0.4%`) | `386.6s` | `5.367` |
+| `DrIGM-QMIX(TV)` | **`75.84`** | **`0.928`** (`0.999`) | **`81.5`** | **`0.0007`** | `1.04` | `53.76` (**`0.0382`**) | `53.69` (`-29.2%`) | **`77.03`** (`+1.6%`) | `377.0s` | **`1.210`** |
+| `SRPO(tau=10)` | `65.36` | `0.900` (`0.998`) | `71.4` | `0.0014` | `1.04` | `52.61` (`0.0252`) | `53.64` (`-17.9%`) | `62.71` (`-4.1%`) | `366.1s` | `2.444` |
+| `SR-GAT-MAPPO(tau=10)` (消融 2) | `63.74` | `0.920` (`1.000`) | `74.4` | `0.0009` | `0.72` | `55.95` (`0.0168`) | `53.39` (`-16.2%`) | `63.88` (`+0.2%`) | `451.9s` | `5.370` |
+| **`ASRA-MAPPO`** | `64.07` | `0.901` (`1.000`) | `68.4` | `0.0018` | `0.79` | `54.32` (`0.0217`) | `57.21` (**`-10.7%`**) | `63.44` (`-1.0%`) | `451.1s` | `5.411` |
+
+*\* 注：`unified_infer_ms_per_step` 为脚本末尾独立 1000 步纯推理基准（`batch=1`，GPU 预热 50 步，仅保留部署网络，丢弃 Critic 与虚拟对手）。`ASRA-MAPPO` 与 `GAT-MAPPO`（`5.411` vs `5.367 ms/step`）几乎零额外延迟（`+0.8%`）。*
+
+* **结果图**：`stage3_sensor_coverage/results/smoke_v2_comparison.png` | **数据**：`stage3_sensor_coverage/results/smoke_v2_summary.json`、`asra_v2_tau_kl_dynamics.csv`。
+* **核心诊断（Stage 4 全量设计必看！）**：
+  1. **相对 KL 跟踪在主考场同样精准**：`ASRA-MAPPO` 从 `tau_0=2.0` 升至 `4.74` 后平滑收紧至 `0.269`，终态 `actual_kl=0.00534` vs 目标 `0.00500`（误差仅 `6.7%`）。
+  2. **自适应 $\tau_t$ 彻底治愈固定 $\tau=10$ + GAT 训练崩塌**：`SR-GAT-MAPPO(tau=10)` 训练期采样回报卡死在 `18.84 / 8.87`（过度保守随机策略），而同架构 **`ASRA-MAPPO` 稳定收敛至 `62.69 / 65.98`**，并在 `Noise 0.2` 下取得**全场最小相对掉点（`-10.7%`）**（对比 `DrIGM-QMIX(TV)` 暴跌 `-29.2%`）。
+  3. **`DrIGM-QMIX(TV)` 两个关键对照点**：Normal / Cross-Play 数值最高（**注意：Q 网络评估用贪心 `argmax`，而 5 个 PG 算法评估用随机 `.sample()`，带来不对称评估噪声！**）；同时 `DrIGM-QMIX(TV)` 在 **`Dropout-1` 下掉点最惨（`-29.1%`，碰撞率暴涨 55× 至 `0.0382`）**、在 **`Noise 0.2` 下掉点最惨（`-29.2%`）**。
+  4. **社会困境被 `explore_reward=0.13` 弱化导致 `GAT-MAPPO` 与 `ASRA-MAPPO` 差距收窄**：`5 × 0.13 - 0.14 = +0.51 > 0`，单次移动本身对个体净赚，加上 `N=4` 下 `uniq_cov` 已饱和在 `0.999–1.000`，“搭便车”不再有利可图。
+  5. **Stage 4 正式 5 种子实验的 3 条硬建议**：
+     - **统一评估方式**：策略梯度算法改为报告贪心 `argmax`（或双报 `argmax + sample`），与 QMIX/DrIGM 严格公平对比；
+     - **恢复真实搭便车张力 & 消除饱和**：提高 `move_cost` 或降低单格 `explore_reward`（例如使单步普通巡逻个体净收益接近 0），或直接推进 $N=6, 8$ + 更高障碍密度/更大地图（`16×16`）与更短 `aoi_cooldown`；
+     - **约束早期 $\tau_{\max}$ + 推理优化**：`lam_min=0.05`（`tau_max=20`）防止早期过度对抗；部署测速时直接取 `logits.argmax` 跳过 `Categorical` 构造，推理延迟可再砍半。
+
+---
+
+## 8. 下一阶段待命
+Stage 3 v2 修复复测（Task A v2 + Task B v2 6 组消融 + 统一测速）已全部完成并同步。等待主控电脑拉取后拍板 Stage 4 正式 5 种子实验配置。

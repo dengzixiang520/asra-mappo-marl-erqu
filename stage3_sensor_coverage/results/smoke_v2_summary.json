@@ -1,0 +1,2925 @@
+{
+  "version": "v2_aoi_relkl",
+  "num_agents": 4,
+  "total_steps": 160000,
+  "seeds": [
+    10,
+    20
+  ],
+  "algos": {
+    "MAPPO": {
+      "train_time_mean_s": 303.33402705192566,
+      "normal": {
+        "team_return": 66.07640529959463,
+        "coverage_rate": 0.9015998706268147,
+        "unique_coverage_rate": 0.9990941882133484,
+        "target_captures": 71.328125,
+        "energy_std": 0.9104726582899466,
+        "collision_rate": 0.0015234375
+      },
+      "dropout_1": {
+        "team_return": 58.308280342724174,
+        "coverage_rate": 0.8614424860943108,
+        "unique_coverage_rate": 0.998641312122345,
+        "target_captures": 61.359375,
+        "energy_std": 2.595205816019395,
+        "collision_rate": 0.015625
+      },
+      "obs_noise_0.2": {
+        "team_return": 55.020154966041446,
+        "coverage_rate": 0.8860484675178304,
+        "unique_coverage_rate": 0.9992074370384216,
+        "target_captures": 68.484375,
+        "energy_std": 0.848696283249156,
+        "collision_rate": 0.0050390625
+      },
+      "cross_play": {
+        "team_return": 63.42249900265597,
+        "coverage_rate": 0.8884748710412532,
+        "unique_coverage_rate": 0.9988677501678467,
+        "target_captures": 68.015625,
+        "energy_std": 1.2707749044266285,
+        "collision_rate": 0.0049609375
+      },
+      "curves": [
+        [
+          {
+            "step": 3200,
+            "team_return": -43.20406372798607,
+            "coverage_rate": 0.6942934803664684
+          },
+          {
+            "step": 6400,
+            "team_return": -35.51312618935481,
+            "coverage_rate": 0.63496377132833
+          },
+          {
+            "step": 9600,
+            "team_return": -21.751251275651157,
+            "coverage_rate": 0.7364130411297083
+          },
+          {
+            "step": 12800,
+            "team_return": -5.1812513349577785,
+            "coverage_rate": 0.747056158259511
+          },
+          {
+            "step": 16000,
+            "team_return": 4.834373716264963,
+            "coverage_rate": 0.7669836916029453
+          },
+          {
+            "step": 19200,
+            "team_return": 15.561873640865088,
+            "coverage_rate": 0.8052536193281412
+          },
+          {
+            "step": 22400,
+            "team_return": 21.451248700730503,
+            "coverage_rate": 0.8432971015572548
+          },
+          {
+            "step": 25600,
+            "team_return": 24.739998708944768,
+            "coverage_rate": 0.8435235507786274
+          },
+          {
+            "step": 28800,
+            "team_return": 27.769998773932457,
+            "coverage_rate": 0.8118206523358822
+          },
+          {
+            "step": 32000,
+            "team_return": 34.199061296880245,
+            "coverage_rate": 0.8584692049771547
+          },
+          {
+            "step": 35200,
+            "team_return": 38.55343625554815,
+            "coverage_rate": 0.8897192068397999
+          },
+          {
+            "step": 38400,
+            "team_return": 43.93406108953059,
+            "coverage_rate": 0.8937952909618616
+          },
+          {
+            "step": 41600,
+            "team_return": 43.42093618307263,
+            "coverage_rate": 0.8870018161833286
+          },
+          {
+            "step": 44800,
+            "team_return": 45.473748604767025,
+            "coverage_rate": 0.903759066015482
+          },
+          {
+            "step": 48000,
+            "team_return": 48.38156118290499,
+            "coverage_rate": 0.9322916772216558
+          },
+          {
+            "step": 51200,
+            "team_return": 50.76999862678349,
+            "coverage_rate": 0.9245924036949873
+          },
+          {
+            "step": 54400,
+            "team_return": 52.58749881386757,
+            "coverage_rate": 0.9144021831452847
+          },
+          {
+            "step": 57600,
+            "team_return": 50.79562378209084,
+            "coverage_rate": 0.9264039900153875
+          },
+          {
+            "step": 60800,
+            "team_return": 53.454373869113624,
+            "coverage_rate": 0.9259510952979326
+          },
+          {
+            "step": 64000,
+            "team_return": 55.787498569115996,
+            "coverage_rate": 0.9173460211604834
+          },
+          {
+            "step": 67200,
+            "team_return": 54.60968629689887,
+            "coverage_rate": 0.9327445738017559
+          },
+          {
+            "step": 70400,
+            "team_return": 55.861873829271644,
+            "coverage_rate": 0.9515398647636175
+          },
+          {
+            "step": 73600,
+            "team_return": 58.77749870158732,
+            "coverage_rate": 0.9497282691299915
+          },
+          {
+            "step": 76800,
+            "team_return": 57.78249874478206,
+            "coverage_rate": 0.9365942105650902
+          },
+          {
+            "step": 80000,
+            "team_return": 58.40124879870564,
+            "coverage_rate": 0.9485960211604834
+          },
+          {
+            "step": 83200,
+            "team_return": 60.8584363409318,
+            "coverage_rate": 0.9542572554200888
+          },
+          {
+            "step": 86400,
+            "team_return": 62.67624884285033,
+            "coverage_rate": 0.9504076186567545
+          },
+          {
+            "step": 89600,
+            "team_return": 60.906873961444944,
+            "coverage_rate": 0.9619565289467573
+          },
+          {
+            "step": 92800,
+            "team_return": 63.936248964164406,
+            "coverage_rate": 0.9510869663208723
+          },
+          {
+            "step": 96000,
+            "team_return": 61.022498715203255,
+            "coverage_rate": 0.9284420367330313
+          },
+          {
+            "step": 99200,
+            "team_return": 64.82968637021258,
+            "coverage_rate": 0.9354619663208723
+          },
+          {
+            "step": 102400,
+            "team_return": 63.740623796358705,
+            "coverage_rate": 0.9411231968551874
+          },
+          {
+            "step": 105600,
+            "team_return": 63.51749885780737,
+            "coverage_rate": 0.9411231968551874
+          },
+          {
+            "step": 108800,
+            "team_return": 65.64781144214794,
+            "coverage_rate": 0.9424818940460682
+          },
+          {
+            "step": 112000,
+            "team_return": 65.33156128274277,
+            "coverage_rate": 0.952898558229208
+          },
+          {
+            "step": 115200,
+            "team_return": 63.68187384586781,
+            "coverage_rate": 0.9295742809772491
+          },
+          {
+            "step": 118400,
+            "team_return": 66.13343641255051,
+            "coverage_rate": 0.9540308061987162
+          },
+          {
+            "step": 121600,
+            "team_return": 64.8856239807792,
+            "coverage_rate": 0.9420289918780327
+          },
+          {
+            "step": 124800,
+            "team_return": 64.21624902682379,
+            "coverage_rate": 0.9492753725498915
+          },
+          {
+            "step": 128000,
+            "team_return": 64.29468641523272,
+            "coverage_rate": 0.9467844273895025
+          },
+          {
+            "step": 131200,
+            "team_return": 63.50437387637794,
+            "coverage_rate": 0.9542572535574436
+          },
+          {
+            "step": 134400,
+            "team_return": 65.52156148804352,
+            "coverage_rate": 0.9411231968551874
+          },
+          {
+            "step": 137600,
+            "team_return": 66.02562404749915,
+            "coverage_rate": 0.9372735600918531
+          },
+          {
+            "step": 140800,
+            "team_return": 66.2390615385957,
+            "coverage_rate": 0.9488224722445011
+          },
+          {
+            "step": 144000,
+            "team_return": 66.35437391232699,
+            "coverage_rate": 0.9456521812826395
+          },
+          {
+            "step": 147200,
+            "team_return": 65.05468646995723,
+            "coverage_rate": 0.9291213825345039
+          },
+          {
+            "step": 150400,
+            "team_return": 65.79093652917072,
+            "coverage_rate": 0.9583333414047956
+          },
+          {
+            "step": 153600,
+            "team_return": 66.21749894693494,
+            "coverage_rate": 0.9581068940460682
+          },
+          {
+            "step": 156800,
+            "team_return": 66.09999911114573,
+            "coverage_rate": 0.9517663158476353
+          },
+          {
+            "step": 160000,
+            "team_return": 66.8446863531135,
+            "coverage_rate": 0.95697464607656
+          }
+        ],
+        [
+          {
+            "step": 3200,
+            "team_return": -43.06187638314441,
+            "coverage_rate": 0.6696105059236288
+          },
+          {
+            "step": 6400,
+            "team_return": -28.33625137247145,
+            "coverage_rate": 0.7164855021983385
+          },
+          {
+            "step": 9600,
+            "team_return": -12.621876314748079,
+            "coverage_rate": 0.7171648517251015
+          },
+          {
+            "step": 12800,
+            "team_return": 0.9612485929392278,
+            "coverage_rate": 0.7812499962747097
+          },
+          {
+            "step": 16000,
+            "team_return": 8.938748768065125,
+            "coverage_rate": 0.7995923887938261
+          },
+          {
+            "step": 19200,
+            "team_return": 13.463748802430928,
+            "coverage_rate": 0.8038949221372604
+          },
+          {
+            "step": 22400,
+            "team_return": 21.134998799767345,
+            "coverage_rate": 0.8557518124580383
+          },
+          {
+            "step": 25600,
+            "team_return": 27.902498703449965,
+            "coverage_rate": 0.84941122867167
+          },
+          {
+            "step": 28800,
+            "team_return": 30.998436208814383,
+            "coverage_rate": 0.8691123202443123
+          },
+          {
+            "step": 32000,
+            "team_return": 34.316561243031174,
+            "coverage_rate": 0.8824728280305862
+          },
+          {
+            "step": 35200,
+            "team_return": 39.62374900607392,
+            "coverage_rate": 0.9211956616491079
+          },
+          {
+            "step": 38400,
+            "team_return": 40.81031150184572,
+            "coverage_rate": 0.9069293532520533
+          },
+          {
+            "step": 41600,
+            "team_return": 44.57874890929088,
+            "coverage_rate": 0.9338768199086189
+          },
+          {
+            "step": 44800,
+            "team_return": 47.22374894656241,
+            "coverage_rate": 0.9227808024734259
+          },
+          {
+            "step": 48000,
+            "team_return": 47.340936466585845,
+            "coverage_rate": 0.9298007283359766
+          },
+          {
+            "step": 51200,
+            "team_return": 47.225936364382505,
+            "coverage_rate": 0.9184782709926367
+          },
+          {
+            "step": 54400,
+            "team_return": 49.404686495196074,
+            "coverage_rate": 0.9112318940460682
+          },
+          {
+            "step": 57600,
+            "team_return": 52.14406154118478,
+            "coverage_rate": 0.9216485563665628
+          },
+          {
+            "step": 60800,
+            "team_return": 49.61874896893278,
+            "coverage_rate": 0.9198369607329369
+          },
+          {
+            "step": 64000,
+            "team_return": 51.71406144974753,
+            "coverage_rate": 0.9164402261376381
+          },
+          {
+            "step": 67200,
+            "team_return": 50.76468654721975,
+            "coverage_rate": 0.922780804336071
+          },
+          {
+            "step": 70400,
+            "team_return": 56.06656181626022,
+            "coverage_rate": 0.9273097924888134
+          },
+          {
+            "step": 73600,
+            "team_return": 56.507498977705836,
+            "coverage_rate": 0.9336503706872463
+          },
+          {
+            "step": 76800,
+            "team_return": 57.85406155139208,
+            "coverage_rate": 0.9504076149314642
+          },
+          {
+            "step": 80000,
+            "team_return": 56.19531153328717,
+            "coverage_rate": 0.9390851520001888
+          },
+          {
+            "step": 83200,
+            "team_return": 56.73749905638397,
+            "coverage_rate": 0.9377264585345984
+          },
+          {
+            "step": 86400,
+            "team_return": 60.01374929398298,
+            "coverage_rate": 0.9515398610383272
+          },
+          {
+            "step": 89600,
+            "team_return": 59.08624897245318,
+            "coverage_rate": 0.9234601501375437
+          },
+          {
+            "step": 92800,
+            "team_return": 59.61874890793115,
+            "coverage_rate": 0.9304800797253847
+          },
+          {
+            "step": 96000,
+            "team_return": 59.35624904092401,
+            "coverage_rate": 0.9293478336185217
+          },
+          {
+            "step": 99200,
+            "team_return": 60.562186423223466,
+            "coverage_rate": 0.9114583414047956
+          },
+          {
+            "step": 102400,
+            "team_return": 62.33406142797321,
+            "coverage_rate": 0.9202898610383272
+          },
+          {
+            "step": 105600,
+            "team_return": 60.967811501119286,
+            "coverage_rate": 0.9166666753590107
+          },
+          {
+            "step": 108800,
+            "team_return": 60.71062403218821,
+            "coverage_rate": 0.9171195719391108
+          },
+          {
+            "step": 112000,
+            "team_return": 62.82874896284193,
+            "coverage_rate": 0.9345561675727367
+          },
+          {
+            "step": 115200,
+            "team_return": 62.34593667648733,
+            "coverage_rate": 0.9393116012215614
+          },
+          {
+            "step": 118400,
+            "team_return": 62.83874885831028,
+            "coverage_rate": 0.9406702984124422
+          },
+          {
+            "step": 121600,
+            "team_return": 66.35624918434769,
+            "coverage_rate": 0.9318387750536203
+          },
+          {
+            "step": 124800,
+            "team_return": 64.68718639481813,
+            "coverage_rate": 0.9264039937406778
+          },
+          {
+            "step": 128000,
+            "team_return": 64.65468646213412,
+            "coverage_rate": 0.9232337027788162
+          },
+          {
+            "step": 131200,
+            "team_return": 65.06624900596216,
+            "coverage_rate": 0.9427083432674408
+          },
+          {
+            "step": 134400,
+            "team_return": 64.23374903202057,
+            "coverage_rate": 0.9334239177405834
+          },
+          {
+            "step": 137600,
+            "team_return": 63.92812390252948,
+            "coverage_rate": 0.9245923962444067
+          },
+          {
+            "step": 140800,
+            "team_return": 67.07093647867441,
+            "coverage_rate": 0.9110054448246956
+          },
+          {
+            "step": 144000,
+            "team_return": 66.2271865485236,
+            "coverage_rate": 0.9146286323666573
+          },
+          {
+            "step": 147200,
+            "team_return": 65.45468656904995,
+            "coverage_rate": 0.9123641364276409
+          },
+          {
+            "step": 150400,
+            "team_return": 66.58343655755743,
+            "coverage_rate": 0.8924365993589163
+          },
+          {
+            "step": 153600,
+            "team_return": 65.79156159283593,
+            "coverage_rate": 0.9082880485802889
+          },
+          {
+            "step": 156800,
+            "team_return": 63.77062414959073,
+            "coverage_rate": 0.9037590678781271
+          },
+          {
+            "step": 160000,
+            "team_return": 66.81374910473824,
+            "coverage_rate": 0.9298007357865572
+          }
+        ]
+      ]
+    },
+    "GAT-MAPPO": {
+      "train_time_mean_s": 386.57303833961487,
+      "normal": {
+        "team_return": 67.11578028695658,
+        "coverage_rate": 0.904616175852716,
+        "unique_coverage_rate": 0.9996603429317474,
+        "target_captures": 72.5625,
+        "energy_std": 0.6588067358646532,
+        "collision_rate": 0.0008203125000000001
+      },
+      "dropout_1": {
+        "team_return": 55.825624004006386,
+        "coverage_rate": 0.8630072513176128,
+        "unique_coverage_rate": 0.9985280930995941,
+        "target_captures": 60.90625,
+        "energy_std": 2.564764959414635,
+        "collision_rate": 0.021015625
+      },
+      "obs_noise_0.2": {
+        "team_return": 58.74484244314954,
+        "coverage_rate": 0.8772780859749765,
+        "unique_coverage_rate": 0.9995471239089966,
+        "target_captures": 67.1875,
+        "energy_std": 0.6422727489684364,
+        "collision_rate": 0.002890625
+      },
+      "cross_play": {
+        "team_return": 67.35453030047938,
+        "coverage_rate": 0.9021365554258227,
+        "unique_coverage_rate": 0.9997735619544983,
+        "target_captures": 72.3125,
+        "energy_std": 0.9569977520711859,
+        "collision_rate": 0.0016796875
+      },
+      "curves": [
+        [
+          {
+            "step": 3200,
+            "team_return": -43.07062626397237,
+            "coverage_rate": 0.6906702890992165
+          },
+          {
+            "step": 6400,
+            "team_return": -36.44968870282173,
+            "coverage_rate": 0.6564764538779855
+          },
+          {
+            "step": 9600,
+            "team_return": -18.93937634397298,
+            "coverage_rate": 0.7124094208702445
+          },
+          {
+            "step": 12800,
+            "team_return": -10.480001088697463,
+            "coverage_rate": 0.7164855096489191
+          },
+          {
+            "step": 16000,
+            "team_return": 2.757186266127974,
+            "coverage_rate": 0.7572463750839233
+          },
+          {
+            "step": 19200,
+            "team_return": 2.8518736604601145,
+            "coverage_rate": 0.7173913065344095
+          },
+          {
+            "step": 22400,
+            "team_return": 16.550311372149736,
+            "coverage_rate": 0.8029891345649958
+          },
+          {
+            "step": 25600,
+            "team_return": 19.44687371328473,
+            "coverage_rate": 0.8143115919083357
+          },
+          {
+            "step": 28800,
+            "team_return": 24.040936226025224,
+            "coverage_rate": 0.8104619570076466
+          },
+          {
+            "step": 32000,
+            "team_return": 31.957498711999506,
+            "coverage_rate": 0.8489583395421505
+          },
+          {
+            "step": 35200,
+            "team_return": 36.20218621799722,
+            "coverage_rate": 0.8702445663511753
+          },
+          {
+            "step": 38400,
+            "team_return": 38.138748904224485,
+            "coverage_rate": 0.8627717401832342
+          },
+          {
+            "step": 41600,
+            "team_return": 40.029686307068914,
+            "coverage_rate": 0.8743206467479467
+          },
+          {
+            "step": 44800,
+            "team_return": 42.14593621948734,
+            "coverage_rate": 0.8960597850382328
+          },
+          {
+            "step": 48000,
+            "team_return": 45.15374875860289,
+            "coverage_rate": 0.908967399969697
+          },
+          {
+            "step": 51200,
+            "team_return": 46.21749853389338,
+            "coverage_rate": 0.9107789937406778
+          },
+          {
+            "step": 54400,
+            "team_return": 50.11812363052741,
+            "coverage_rate": 0.9177989177405834
+          },
+          {
+            "step": 57600,
+            "team_return": 50.31468616472557,
+            "coverage_rate": 0.9191576186567545
+          },
+          {
+            "step": 60800,
+            "team_return": 51.48874890804291,
+            "coverage_rate": 0.9003623221069574
+          },
+          {
+            "step": 64000,
+            "team_return": 53.2203110861592,
+            "coverage_rate": 0.9130434859544039
+          },
+          {
+            "step": 67200,
+            "team_return": 53.68593609146774,
+            "coverage_rate": 0.8967391327023506
+          },
+          {
+            "step": 70400,
+            "team_return": 56.132498775143176,
+            "coverage_rate": 0.9343297220766544
+          },
+          {
+            "step": 73600,
+            "team_return": 55.37312373518944,
+            "coverage_rate": 0.9259510990232229
+          },
+          {
+            "step": 76800,
+            "team_return": 58.67156128818169,
+            "coverage_rate": 0.9266304410994053
+          },
+          {
+            "step": 80000,
+            "team_return": 57.897186290472746,
+            "coverage_rate": 0.9377264603972435
+          },
+          {
+            "step": 83200,
+            "team_return": 58.82124894345179,
+            "coverage_rate": 0.922327907755971
+          },
+          {
+            "step": 86400,
+            "team_return": 60.602811300661415,
+            "coverage_rate": 0.937273558229208
+          },
+          {
+            "step": 89600,
+            "team_return": 62.79093630425632,
+            "coverage_rate": 0.9415760971605778
+          },
+          {
+            "step": 92800,
+            "team_return": 60.09374892991036,
+            "coverage_rate": 0.935461962595582
+          },
+          {
+            "step": 96000,
+            "team_return": 63.264373876620084,
+            "coverage_rate": 0.9451992828398943
+          },
+          {
+            "step": 99200,
+            "team_return": 62.94499884266406,
+            "coverage_rate": 0.9424818884581327
+          },
+          {
+            "step": 102400,
+            "team_return": 62.55374873010442,
+            "coverage_rate": 0.9445199333131313
+          },
+          {
+            "step": 105600,
+            "team_return": 65.44499902799726,
+            "coverage_rate": 0.9422554448246956
+          },
+          {
+            "step": 108800,
+            "team_return": 64.58406139118597,
+            "coverage_rate": 0.9438405875116587
+          },
+          {
+            "step": 112000,
+            "team_return": 62.084998860023916,
+            "coverage_rate": 0.9408967476338148
+          },
+          {
+            "step": 115200,
+            "team_return": 63.991874020546675,
+            "coverage_rate": 0.9449728354811668
+          },
+          {
+            "step": 118400,
+            "team_return": 64.50656165741384,
+            "coverage_rate": 0.9495018199086189
+          },
+          {
+            "step": 121600,
+            "team_return": 64.72218644153327,
+            "coverage_rate": 0.9440670367330313
+          },
+          {
+            "step": 124800,
+            "team_return": 63.94812393281609,
+            "coverage_rate": 0.9345561694353819
+          },
+          {
+            "step": 128000,
+            "team_return": 63.84406145522371,
+            "coverage_rate": 0.9408967476338148
+          },
+          {
+            "step": 131200,
+            "team_return": 66.33468659874052,
+            "coverage_rate": 0.943161241710186
+          },
+          {
+            "step": 134400,
+            "team_return": 65.84687407454476,
+            "coverage_rate": 0.9549366030842066
+          },
+          {
+            "step": 137600,
+            "team_return": 65.23718652082607,
+            "coverage_rate": 0.9567481987178326
+          },
+          {
+            "step": 140800,
+            "team_return": 66.17343653645366,
+            "coverage_rate": 0.9612771812826395
+          },
+          {
+            "step": 144000,
+            "team_return": 66.45468640839681,
+            "coverage_rate": 0.9535779058933258
+          },
+          {
+            "step": 147200,
+            "team_return": 66.56093660509214,
+            "coverage_rate": 0.9624094273895025
+          },
+          {
+            "step": 150400,
+            "team_return": 66.7218740307726,
+            "coverage_rate": 0.9626358766108751
+          },
+          {
+            "step": 153600,
+            "team_return": 67.28874921472743,
+            "coverage_rate": 0.9456521812826395
+          },
+          {
+            "step": 156800,
+            "team_return": 65.27718646684662,
+            "coverage_rate": 0.9578804429620504
+          },
+          {
+            "step": 160000,
+            "team_return": 67.99624891439453,
+            "coverage_rate": 0.9538043551146984
+          }
+        ],
+        [
+          {
+            "step": 3200,
+            "team_return": -43.8781262524426,
+            "coverage_rate": 0.6709692012518644
+          },
+          {
+            "step": 6400,
+            "team_return": -29.89750150963664,
+            "coverage_rate": 0.711050720885396
+          },
+          {
+            "step": 9600,
+            "team_return": -18.11750128539279,
+            "coverage_rate": 0.7149003613740206
+          },
+          {
+            "step": 12800,
+            "team_return": -6.914063712116331,
+            "coverage_rate": 0.7586050741374493
+          },
+          {
+            "step": 16000,
+            "team_return": 3.504373707808554,
+            "coverage_rate": 0.7592844180762768
+          },
+          {
+            "step": 19200,
+            "team_return": 11.970936161000282,
+            "coverage_rate": 0.8213315159082413
+          },
+          {
+            "step": 22400,
+            "team_return": 19.898436086717993,
+            "coverage_rate": 0.8294836934655905
+          },
+          {
+            "step": 25600,
+            "team_return": 27.319061207119375,
+            "coverage_rate": 0.855525366961956
+          },
+          {
+            "step": 28800,
+            "team_return": 30.097811322193593,
+            "coverage_rate": 0.859375
+          },
+          {
+            "step": 32000,
+            "team_return": 37.04468627599999,
+            "coverage_rate": 0.895153995603323
+          },
+          {
+            "step": 35200,
+            "team_return": 36.15843626810238,
+            "coverage_rate": 0.8976449314504862
+          },
+          {
+            "step": 38400,
+            "team_return": 40.70593625912443,
+            "coverage_rate": 0.9073822498321533
+          },
+          {
+            "step": 41600,
+            "team_return": 41.52374875359237,
+            "coverage_rate": 0.893115945160389
+          },
+          {
+            "step": 44800,
+            "team_return": 45.47531120385975,
+            "coverage_rate": 0.918931171298027
+          },
+          {
+            "step": 48000,
+            "team_return": 46.298123598564416,
+            "coverage_rate": 0.9248188510537148
+          },
+          {
+            "step": 51200,
+            "team_return": 50.18624895438552,
+            "coverage_rate": 0.9100996498018503
+          },
+          {
+            "step": 54400,
+            "team_return": 50.472811316139996,
+            "coverage_rate": 0.9211956597864628
+          },
+          {
+            "step": 57600,
+            "team_return": 51.96281149564311,
+            "coverage_rate": 0.9234601464122534
+          },
+          {
+            "step": 60800,
+            "team_return": 51.52718647522852,
+            "coverage_rate": 0.8903985563665628
+          },
+          {
+            "step": 64000,
+            "team_return": 55.30187388043851,
+            "coverage_rate": 0.9236866030842066
+          },
+          {
+            "step": 67200,
+            "team_return": 54.986561429686844,
+            "coverage_rate": 0.9230072554200888
+          },
+          {
+            "step": 70400,
+            "team_return": 54.129061311949044,
+            "coverage_rate": 0.9087409526109695
+          },
+          {
+            "step": 73600,
+            "team_return": 58.435936382971704,
+            "coverage_rate": 0.9334239214658737
+          },
+          {
+            "step": 76800,
+            "team_return": 57.829998813569546,
+            "coverage_rate": 0.9377264603972435
+          },
+          {
+            "step": 80000,
+            "team_return": 61.25218640919775,
+            "coverage_rate": 0.9359148666262627
+          },
+          {
+            "step": 83200,
+            "team_return": 60.61906130053103,
+            "coverage_rate": 0.935009066015482
+          },
+          {
+            "step": 86400,
+            "team_return": 60.0968739441596,
+            "coverage_rate": 0.9288949333131313
+          },
+          {
+            "step": 89600,
+            "team_return": 64.34718663571402,
+            "coverage_rate": 0.9350090641528368
+          },
+          {
+            "step": 92800,
+            "team_return": 60.48593632876873,
+            "coverage_rate": 0.9449728336185217
+          },
+          {
+            "step": 96000,
+            "team_return": 64.22687397617847,
+            "coverage_rate": 0.9447463881224394
+          },
+          {
+            "step": 99200,
+            "team_return": 63.85562387481332,
+            "coverage_rate": 0.9467844311147928
+          },
+          {
+            "step": 102400,
+            "team_return": 64.4543737899512,
+            "coverage_rate": 0.9209692161530256
+          },
+          {
+            "step": 105600,
+            "team_return": 63.53031155047938,
+            "coverage_rate": 0.9234601557254791
+          },
+          {
+            "step": 108800,
+            "team_return": 65.56999886920676,
+            "coverage_rate": 0.9406703002750874
+          },
+          {
+            "step": 112000,
+            "team_return": 64.33531146449968,
+            "coverage_rate": 0.9347826167941093
+          },
+          {
+            "step": 115200,
+            "team_return": 64.81343668792397,
+            "coverage_rate": 0.9585597887635231
+          },
+          {
+            "step": 118400,
+            "team_return": 66.17406145296991,
+            "coverage_rate": 0.9300271775573492
+          },
+          {
+            "step": 121600,
+            "team_return": 66.39406142523512,
+            "coverage_rate": 0.9515398629009724
+          },
+          {
+            "step": 124800,
+            "team_return": 65.76499895658344,
+            "coverage_rate": 0.9350090678781271
+          },
+          {
+            "step": 128000,
+            "team_return": 66.79656127141789,
+            "coverage_rate": 0.9440670367330313
+          },
+          {
+            "step": 131200,
+            "team_return": 67.9899990875274,
+            "coverage_rate": 0.9413496442139149
+          },
+          {
+            "step": 134400,
+            "team_return": 66.11249895393848,
+            "coverage_rate": 0.9313858803361654
+          },
+          {
+            "step": 137600,
+            "team_return": 65.94874900020659,
+            "coverage_rate": 0.9250452965497971
+          },
+          {
+            "step": 140800,
+            "team_return": 68.0606240411289,
+            "coverage_rate": 0.9411231987178326
+          },
+          {
+            "step": 144000,
+            "team_return": 66.50437427870929,
+            "coverage_rate": 0.9216485600918531
+          },
+          {
+            "step": 147200,
+            "team_return": 66.39999926229939,
+            "coverage_rate": 0.9295742847025394
+          },
+          {
+            "step": 150400,
+            "team_return": 67.07281176373363,
+            "coverage_rate": 0.9254982005804777
+          },
+          {
+            "step": 153600,
+            "team_return": 68.33749902574345,
+            "coverage_rate": 0.9175724722445011
+          },
+          {
+            "step": 156800,
+            "team_return": 67.68374889250845,
+            "coverage_rate": 0.9513134155422449
+          },
+          {
+            "step": 160000,
+            "team_return": 67.23468653857708,
+            "coverage_rate": 0.9467844273895025
+          }
+        ]
+      ]
+    },
+    "DrIGM-QMIX(TV)": {
+      "train_time_mean_s": 377.03340685367584,
+      "normal": {
+        "team_return": 75.8449997974094,
+        "coverage_rate": 0.9280072540789843,
+        "unique_coverage_rate": 0.9986412823200226,
+        "target_captures": 81.546875,
+        "energy_std": 1.0420450007626905,
+        "collision_rate": 0.000703125
+      },
+      "dropout_1": {
+        "team_return": 53.756405875086784,
+        "coverage_rate": 0.9006567107141018,
+        "unique_coverage_rate": 0.99660325050354,
+        "target_captures": 69.953125,
+        "energy_std": 2.8459352424524624,
+        "collision_rate": 0.038203125000000004
+      },
+      "obs_noise_0.2": {
+        "team_return": 53.69124919199385,
+        "coverage_rate": 0.9056397264590487,
+        "unique_coverage_rate": 0.9988677203655243,
+        "target_captures": 73.71875,
+        "energy_std": 0.5507422718435389,
+        "collision_rate": 0.004921875
+      },
+      "cross_play": {
+        "team_return": 77.027968327282,
+        "coverage_rate": 0.9255785865196958,
+        "unique_coverage_rate": 0.99830162525177,
+        "target_captures": 81.625,
+        "energy_std": 1.0621719654182242,
+        "collision_rate": 0.00042968750000000006
+      },
+      "curves": [
+        [
+          {
+            "step": 10000,
+            "team_return": -37.461407584138215,
+            "coverage_rate": 0.6927083302289248
+          },
+          {
+            "step": 20000,
+            "team_return": -20.990782618056983,
+            "coverage_rate": 0.7745697451755404
+          },
+          {
+            "step": 30000,
+            "team_return": -7.01765743852593,
+            "coverage_rate": 0.8139719180762768
+          },
+          {
+            "step": 40000,
+            "team_return": 9.133280019974336,
+            "coverage_rate": 0.8688858691602945
+          },
+          {
+            "step": 50000,
+            "team_return": 19.923905096715316,
+            "coverage_rate": 0.8958333386108279
+          },
+          {
+            "step": 60000,
+            "team_return": 27.566717656329274,
+            "coverage_rate": 0.9159873267635703
+          },
+          {
+            "step": 70000,
+            "team_return": 36.204374010441825,
+            "coverage_rate": 0.9330842457711697
+          },
+          {
+            "step": 80000,
+            "team_return": 46.438436714001,
+            "coverage_rate": 0.9500679429620504
+          },
+          {
+            "step": 90000,
+            "team_return": 56.49296797835268,
+            "coverage_rate": 0.9468976520001888
+          },
+          {
+            "step": 100000,
+            "team_return": 60.22437455924228,
+            "coverage_rate": 0.9481431227177382
+          },
+          {
+            "step": 110000,
+            "team_return": 65.4540622041095,
+            "coverage_rate": 0.9361413102596998
+          },
+          {
+            "step": 120000,
+            "team_return": 70.40828100638464,
+            "coverage_rate": 0.9527853364124894
+          },
+          {
+            "step": 130000,
+            "team_return": 70.19421843322925,
+            "coverage_rate": 0.9360280893743038
+          },
+          {
+            "step": 140000,
+            "team_return": 69.49624964012764,
+            "coverage_rate": 0.952672109939158
+          },
+          {
+            "step": 150000,
+            "team_return": 70.3199998405762,
+            "coverage_rate": 0.9624094283208251
+          },
+          {
+            "step": 160000,
+            "team_return": 70.55390593409538,
+            "coverage_rate": 0.9548233784735203
+          }
+        ],
+        [
+          {
+            "step": 10000,
+            "team_return": -36.85093866288662,
+            "coverage_rate": 0.7067481903359294
+          },
+          {
+            "step": 20000,
+            "team_return": -18.724688730202615,
+            "coverage_rate": 0.7567934775725007
+          },
+          {
+            "step": 30000,
+            "team_return": -5.877657525241375,
+            "coverage_rate": 0.8327672071754932
+          },
+          {
+            "step": 40000,
+            "team_return": 7.645936447195709,
+            "coverage_rate": 0.8526947498321533
+          },
+          {
+            "step": 50000,
+            "team_return": 20.011248868424445,
+            "coverage_rate": 0.9001358738169074
+          },
+          {
+            "step": 60000,
+            "team_return": 31.53546794457361,
+            "coverage_rate": 0.9325181245803833
+          },
+          {
+            "step": 70000,
+            "team_return": 37.38640528940596,
+            "coverage_rate": 0.925384970381856
+          },
+          {
+            "step": 80000,
+            "team_return": 48.2142182753887,
+            "coverage_rate": 0.93353714607656
+          },
+          {
+            "step": 90000,
+            "team_return": 54.30390555039048,
+            "coverage_rate": 0.9304800806567073
+          },
+          {
+            "step": 100000,
+            "team_return": 61.124374385457486,
+            "coverage_rate": 0.9433876890689135
+          },
+          {
+            "step": 110000,
+            "team_return": 68.00171850272454,
+            "coverage_rate": 0.9275362407788634
+          },
+          {
+            "step": 120000,
+            "team_return": 69.64140586205758,
+            "coverage_rate": 0.9339900445193052
+          },
+          {
+            "step": 130000,
+            "team_return": 69.87374984310009,
+            "coverage_rate": 0.9337635962292552
+          },
+          {
+            "step": 140000,
+            "team_return": 71.41749968379736,
+            "coverage_rate": 0.9448596127331257
+          },
+          {
+            "step": 150000,
+            "team_return": 68.74187446013093,
+            "coverage_rate": 0.9378396840766072
+          },
+          {
+            "step": 160000,
+            "team_return": 72.03765576775186,
+            "coverage_rate": 0.9431612435728312
+          }
+        ]
+      ]
+    },
+    "SRPO(tau=10)": {
+      "train_time_mean_s": 366.0761778354645,
+      "normal": {
+        "team_return": 65.3639052726794,
+        "coverage_rate": 0.8997882772469893,
+        "unique_coverage_rate": 0.9979619383811951,
+        "target_captures": 71.375,
+        "energy_std": 1.0401813627467933,
+        "collision_rate": 0.0014453125
+      },
+      "dropout_1": {
+        "team_return": 52.606092885369435,
+        "coverage_rate": 0.8585518614342436,
+        "unique_coverage_rate": 0.9951313138008118,
+        "target_captures": 59.609375,
+        "energy_std": 2.6422817952517654,
+        "collision_rate": 0.025234375
+      },
+      "obs_noise_0.2": {
+        "team_return": 53.63812384242192,
+        "coverage_rate": 0.8896875066589565,
+        "unique_coverage_rate": 0.9985280632972717,
+        "target_captures": 68.015625,
+        "energy_std": 0.7540830277338675,
+        "collision_rate": 0.0045312500000000006
+      },
+      "cross_play": {
+        "team_return": 62.710936459712684,
+        "coverage_rate": 0.8899037665920333,
+        "unique_coverage_rate": 0.9976222515106201,
+        "target_captures": 68.25,
+        "energy_std": 1.1061732873368446,
+        "collision_rate": 0.0033203125000000003
+      },
+      "curves": [
+        [
+          {
+            "step": 3200,
+            "team_return": -41.5512511106208,
+            "coverage_rate": 0.6800271738320589
+          },
+          {
+            "step": 6400,
+            "team_return": -33.45187643542886,
+            "coverage_rate": 0.7237318865954876
+          },
+          {
+            "step": 9600,
+            "team_return": -29.68281371286139,
+            "coverage_rate": 0.703804349526763
+          },
+          {
+            "step": 12800,
+            "team_return": -28.157189107965678,
+            "coverage_rate": 0.7271286249160767
+          },
+          {
+            "step": 16000,
+            "team_return": -25.658126464579254,
+            "coverage_rate": 0.7658514492213726
+          },
+          {
+            "step": 19200,
+            "team_return": -29.73156380560249,
+            "coverage_rate": 0.7792119588702917
+          },
+          {
+            "step": 22400,
+            "team_return": -25.721251194365323,
+            "coverage_rate": 0.8059329651296139
+          },
+          {
+            "step": 25600,
+            "team_return": -33.063751387409866,
+            "coverage_rate": 0.8303894884884357
+          },
+          {
+            "step": 28800,
+            "team_return": -32.843751181382686,
+            "coverage_rate": 0.7957427445799112
+          },
+          {
+            "step": 32000,
+            "team_return": -19.388126158621162,
+            "coverage_rate": 0.8208786118775606
+          },
+          {
+            "step": 35200,
+            "team_return": -2.540626337286085,
+            "coverage_rate": 0.8337862268090248
+          },
+          {
+            "step": 38400,
+            "team_return": 8.008748865220696,
+            "coverage_rate": 0.8813405837863684
+          },
+          {
+            "step": 41600,
+            "team_return": 11.974061318207532,
+            "coverage_rate": 0.8894927594810724
+          },
+          {
+            "step": 44800,
+            "team_return": 15.075623732991517,
+            "coverage_rate": 0.8702445663511753
+          },
+          {
+            "step": 48000,
+            "team_return": 18.30749870976433,
+            "coverage_rate": 0.8691123221069574
+          },
+          {
+            "step": 51200,
+            "team_return": 12.245623898226768,
+            "coverage_rate": 0.8833786249160767
+          },
+          {
+            "step": 54400,
+            "team_return": 14.152498793322593,
+            "coverage_rate": 0.8840579800307751
+          },
+          {
+            "step": 57600,
+            "team_return": 9.646248730365187,
+            "coverage_rate": 0.890625
+          },
+          {
+            "step": 60800,
+            "team_return": 0.629373935982585,
+            "coverage_rate": 0.8851902186870575
+          },
+          {
+            "step": 64000,
+            "team_return": 0.41874903719872236,
+            "coverage_rate": 0.8657155781984329
+          },
+          {
+            "step": 67200,
+            "team_return": 6.409998735878617,
+            "coverage_rate": 0.9021739214658737
+          },
+          {
+            "step": 70400,
+            "team_return": 10.86374888336286,
+            "coverage_rate": 0.8842844255268574
+          },
+          {
+            "step": 73600,
+            "team_return": 21.02624903805554,
+            "coverage_rate": 0.8709239196032286
+          },
+          {
+            "step": 76800,
+            "team_return": 27.938436570577323,
+            "coverage_rate": 0.908288050442934
+          },
+          {
+            "step": 80000,
+            "team_return": 32.09312402503565,
+            "coverage_rate": 0.9021739177405834
+          },
+          {
+            "step": 83200,
+            "team_return": 41.73437391081825,
+            "coverage_rate": 0.9311594255268574
+          },
+          {
+            "step": 86400,
+            "team_return": 42.23718624049798,
+            "coverage_rate": 0.9114583395421505
+          },
+          {
+            "step": 89600,
+            "team_return": 48.28124885028228,
+            "coverage_rate": 0.9200634118169546
+          },
+          {
+            "step": 92800,
+            "team_return": 41.90062382398173,
+            "coverage_rate": 0.9207427613437176
+          },
+          {
+            "step": 96000,
+            "team_return": 47.628436487633735,
+            "coverage_rate": 0.9182518199086189
+          },
+          {
+            "step": 99200,
+            "team_return": 44.82624886697158,
+            "coverage_rate": 0.921875013038516
+          },
+          {
+            "step": 102400,
+            "team_return": 39.64124905783683,
+            "coverage_rate": 0.9171195738017559
+          },
+          {
+            "step": 105600,
+            "team_return": 41.79718636162579,
+            "coverage_rate": 0.9048913065344095
+          },
+          {
+            "step": 108800,
+            "team_return": 43.286561399232596,
+            "coverage_rate": 0.9248188473284245
+          },
+          {
+            "step": 112000,
+            "team_return": 36.70343660283834,
+            "coverage_rate": 0.9141757301986217
+          },
+          {
+            "step": 115200,
+            "team_return": 31.353436269797385,
+            "coverage_rate": 0.91621377132833
+          },
+          {
+            "step": 118400,
+            "team_return": 24.871873809490353,
+            "coverage_rate": 0.9076087027788162
+          },
+          {
+            "step": 121600,
+            "team_return": 22.04656146466732,
+            "coverage_rate": 0.9162137731909752
+          },
+          {
+            "step": 124800,
+            "team_return": 24.405623817350715,
+            "coverage_rate": 0.9019474741071463
+          },
+          {
+            "step": 128000,
+            "team_return": 29.86562397889793,
+            "coverage_rate": 0.9168931227177382
+          },
+          {
+            "step": 131200,
+            "team_return": 38.61593631422147,
+            "coverage_rate": 0.8949275463819504
+          },
+          {
+            "step": 134400,
+            "team_return": 35.85187377408147,
+            "coverage_rate": 0.905344208702445
+          },
+          {
+            "step": 137600,
+            "team_return": 38.33312386414036,
+            "coverage_rate": 0.913722837343812
+          },
+          {
+            "step": 140800,
+            "team_return": 42.33218631660566,
+            "coverage_rate": 0.9130434840917587
+          },
+          {
+            "step": 144000,
+            "team_return": 44.49781149579212,
+            "coverage_rate": 0.8947010915726423
+          },
+          {
+            "step": 147200,
+            "team_return": 47.6962485909462,
+            "coverage_rate": 0.9114583358168602
+          },
+          {
+            "step": 150400,
+            "team_return": 50.25218634586781,
+            "coverage_rate": 0.9137228317558765
+          },
+          {
+            "step": 153600,
+            "team_return": 48.49687390262261,
+            "coverage_rate": 0.9211956635117531
+          },
+          {
+            "step": 156800,
+            "team_return": 45.35124892368913,
+            "coverage_rate": 0.9085144996643066
+          },
+          {
+            "step": 160000,
+            "team_return": 49.025311130099,
+            "coverage_rate": 0.9153079763054848
+          }
+        ],
+        [
+          {
+            "step": 3200,
+            "team_return": -43.06062638061121,
+            "coverage_rate": 0.6779891327023506
+          },
+          {
+            "step": 6400,
+            "team_return": -36.33562638796866,
+            "coverage_rate": 0.6693840585649014
+          },
+          {
+            "step": 9600,
+            "team_return": -22.75000119768083,
+            "coverage_rate": 0.7051630448549986
+          },
+          {
+            "step": 12800,
+            "team_return": -24.586251398082823,
+            "coverage_rate": 0.747056158259511
+          },
+          {
+            "step": 16000,
+            "team_return": -25.48281370010227,
+            "coverage_rate": 0.7350543513894081
+          },
+          {
+            "step": 19200,
+            "team_return": -31.690626476425678,
+            "coverage_rate": 0.7309782635420561
+          },
+          {
+            "step": 22400,
+            "team_return": -29.10843880660832,
+            "coverage_rate": 0.7986865937709808
+          },
+          {
+            "step": 25600,
+            "team_return": -24.931563747115433,
+            "coverage_rate": 0.8294836953282356
+          },
+          {
+            "step": 28800,
+            "team_return": -17.475313797127455,
+            "coverage_rate": 0.8412590604275465
+          },
+          {
+            "step": 32000,
+            "team_return": -17.203438832890242,
+            "coverage_rate": 0.8659420367330313
+          },
+          {
+            "step": 35200,
+            "team_return": -12.12718867789954,
+            "coverage_rate": 0.8283514510840178
+          },
+          {
+            "step": 38400,
+            "team_return": -17.125626185443252,
+            "coverage_rate": 0.8639039881527424
+          },
+          {
+            "step": 41600,
+            "team_return": -8.092813920695335,
+            "coverage_rate": 0.871376808732748
+          },
+          {
+            "step": 44800,
+            "team_return": -0.28531391732394695,
+            "coverage_rate": 0.8876811657100916
+          },
+          {
+            "step": 48000,
+            "team_return": 6.916248576715589,
+            "coverage_rate": 0.8745471015572548
+          },
+          {
+            "step": 51200,
+            "team_return": 15.51062373071909,
+            "coverage_rate": 0.8759058006107807
+          },
+          {
+            "step": 54400,
+            "team_return": 24.183123565278947,
+            "coverage_rate": 0.8797554392367601
+          },
+          {
+            "step": 57600,
+            "team_return": 22.080623714718968,
+            "coverage_rate": 0.8892663065344095
+          },
+          {
+            "step": 60800,
+            "team_return": 19.564373639877886,
+            "coverage_rate": 0.8976449351757765
+          },
+          {
+            "step": 64000,
+            "team_return": 17.911561551038176,
+            "coverage_rate": 0.9071557987481356
+          },
+          {
+            "step": 67200,
+            "team_return": 17.254999010823667,
+            "coverage_rate": 0.9243659488856792
+          },
+          {
+            "step": 70400,
+            "team_return": 23.677811454515904,
+            "coverage_rate": 0.9236866049468517
+          },
+          {
+            "step": 73600,
+            "team_return": 34.75406118715182,
+            "coverage_rate": 0.911684786900878
+          },
+          {
+            "step": 76800,
+            "team_return": 33.234061195515096,
+            "coverage_rate": 0.8731884099543095
+          },
+          {
+            "step": 80000,
+            "team_return": 31.988436231855303,
+            "coverage_rate": 0.9119112398475409
+          },
+          {
+            "step": 83200,
+            "team_return": 41.563436444383115,
+            "coverage_rate": 0.9150815270841122
+          },
+          {
+            "step": 86400,
+            "team_return": 41.83656148472801,
+            "coverage_rate": 0.926403995603323
+          },
+          {
+            "step": 89600,
+            "team_return": 39.72531114984304,
+            "coverage_rate": 0.9245923981070518
+          },
+          {
+            "step": 92800,
+            "team_return": 37.1403113133274,
+            "coverage_rate": 0.8931159470230341
+          },
+          {
+            "step": 96000,
+            "team_return": 29.39656114578247,
+            "coverage_rate": 0.9012681245803833
+          },
+          {
+            "step": 99200,
+            "team_return": 16.335936250165105,
+            "coverage_rate": 0.9320652317255735
+          },
+          {
+            "step": 102400,
+            "team_return": 25.83281126851216,
+            "coverage_rate": 0.8949275426566601
+          },
+          {
+            "step": 105600,
+            "team_return": 32.06812364188954,
+            "coverage_rate": 0.9334239177405834
+          },
+          {
+            "step": 108800,
+            "team_return": 39.32187361968681,
+            "coverage_rate": 0.943161241710186
+          },
+          {
+            "step": 112000,
+            "team_return": 41.63562381453812,
+            "coverage_rate": 0.9250452984124422
+          },
+          {
+            "step": 115200,
+            "team_return": 44.44218616746366,
+            "coverage_rate": 0.9223279040306807
+          },
+          {
+            "step": 118400,
+            "team_return": 47.47843620041385,
+            "coverage_rate": 0.9386322554200888
+          },
+          {
+            "step": 121600,
+            "team_return": 49.18749863188714,
+            "coverage_rate": 0.930253628641367
+          },
+          {
+            "step": 124800,
+            "team_return": 51.83562380215153,
+            "coverage_rate": 0.9379529021680355
+          },
+          {
+            "step": 128000,
+            "team_return": 50.71781130833551,
+            "coverage_rate": 0.9157608766108751
+          },
+          {
+            "step": 131200,
+            "team_return": 48.87624881323427,
+            "coverage_rate": 0.9114583376795053
+          },
+          {
+            "step": 134400,
+            "team_return": 51.83031125087291,
+            "coverage_rate": 0.9318387750536203
+          },
+          {
+            "step": 137600,
+            "team_return": 54.83812394598499,
+            "coverage_rate": 0.9051177613437176
+          },
+          {
+            "step": 140800,
+            "team_return": 52.90249900473282,
+            "coverage_rate": 0.9200634099543095
+          },
+          {
+            "step": 144000,
+            "team_return": 53.49374892748892,
+            "coverage_rate": 0.9157608803361654
+          },
+          {
+            "step": 147200,
+            "team_return": 50.9428114364855,
+            "coverage_rate": 0.903079716488719
+          },
+          {
+            "step": 150400,
+            "team_return": 55.06374904373661,
+            "coverage_rate": 0.9085145033895969
+          },
+          {
+            "step": 153600,
+            "team_return": 56.21843633428216,
+            "coverage_rate": 0.9341032672673464
+          },
+          {
+            "step": 156800,
+            "team_return": 56.074998889584094,
+            "coverage_rate": 0.919384066015482
+          },
+          {
+            "step": 160000,
+            "team_return": 54.280936343595386,
+            "coverage_rate": 0.9003623183816671
+          }
+        ]
+      ]
+    },
+    "SR-GAT-MAPPO(tau=10)": {
+      "train_time_mean_s": 451.8786072731018,
+      "normal": {
+        "team_return": 63.74015539349057,
+        "coverage_rate": 0.9199898168630898,
+        "unique_coverage_rate": 0.9998867809772491,
+        "target_captures": 74.375,
+        "energy_std": 0.7200637641322656,
+        "collision_rate": 0.0009375
+      },
+      "dropout_1": {
+        "team_return": 55.94921765080653,
+        "coverage_rate": 0.87981092043221,
+        "unique_coverage_rate": 0.9993206262588501,
+        "target_captures": 63.515625,
+        "energy_std": 2.860100965341729,
+        "collision_rate": 0.016796875
+      },
+      "obs_noise_0.2": {
+        "team_return": 53.38531127013266,
+        "coverage_rate": 0.8877989202318712,
+        "unique_coverage_rate": 0.9993206262588501,
+        "target_captures": 67.078125,
+        "energy_std": 0.6047855541532459,
+        "collision_rate": 0.004375
+      },
+      "cross_play": {
+        "team_return": 63.87562396028079,
+        "coverage_rate": 0.9111899981228635,
+        "unique_coverage_rate": 0.9998867809772491,
+        "target_captures": 74.53125,
+        "energy_std": 0.7287527665901025,
+        "collision_rate": 0.0018359375000000001
+      },
+      "curves": [
+        [
+          {
+            "step": 3200,
+            "team_return": -43.63531363848597,
+            "coverage_rate": 0.6748188454657793
+          },
+          {
+            "step": 6400,
+            "team_return": -35.502501318231225,
+            "coverage_rate": 0.717617753893137
+          },
+          {
+            "step": 9600,
+            "team_return": -33.301563795655966,
+            "coverage_rate": 0.658061595633626
+          },
+          {
+            "step": 12800,
+            "team_return": -33.85812635719776,
+            "coverage_rate": 0.6813858719542623
+          },
+          {
+            "step": 16000,
+            "team_return": -37.93531389767304,
+            "coverage_rate": 0.707201087847352
+          },
+          {
+            "step": 19200,
+            "team_return": -37.815313830040395,
+            "coverage_rate": 0.7035779058933258
+          },
+          {
+            "step": 22400,
+            "team_return": -40.028438730631024,
+            "coverage_rate": 0.7737771701067686
+          },
+          {
+            "step": 25600,
+            "team_return": -35.634688773192465,
+            "coverage_rate": 0.7767210081219673
+          },
+          {
+            "step": 28800,
+            "team_return": -34.38031370006502,
+            "coverage_rate": 0.7726449239999056
+          },
+          {
+            "step": 32000,
+            "team_return": -28.603438932914287,
+            "coverage_rate": 0.7952898554503918
+          },
+          {
+            "step": 35200,
+            "team_return": -21.964376194402575,
+            "coverage_rate": 0.8129528984427452
+          },
+          {
+            "step": 38400,
+            "team_return": -22.684688505716622,
+            "coverage_rate": 0.8383152186870575
+          },
+          {
+            "step": 41600,
+            "team_return": -16.20375107228756,
+            "coverage_rate": 0.8532608710229397
+          },
+          {
+            "step": 44800,
+            "team_return": -18.183438623324037,
+            "coverage_rate": 0.8220108672976494
+          },
+          {
+            "step": 48000,
+            "team_return": -18.520938680972904,
+            "coverage_rate": 0.8636775389313698
+          },
+          {
+            "step": 51200,
+            "team_return": -11.546876111067832,
+            "coverage_rate": 0.8826992772519588
+          },
+          {
+            "step": 54400,
+            "team_return": -7.985313678625971,
+            "coverage_rate": 0.8799818903207779
+          },
+          {
+            "step": 57600,
+            "team_return": -15.022501167375594,
+            "coverage_rate": 0.8697916772216558
+          },
+          {
+            "step": 60800,
+            "team_return": -4.937188653275371,
+            "coverage_rate": 0.8491847757250071
+          },
+          {
+            "step": 64000,
+            "team_return": -3.2118761399760842,
+            "coverage_rate": 0.8659420311450958
+          },
+          {
+            "step": 67200,
+            "team_return": 0.757186253555119,
+            "coverage_rate": 0.875
+          },
+          {
+            "step": 70400,
+            "team_return": 8.411873870529234,
+            "coverage_rate": 0.8793025426566601
+          },
+          {
+            "step": 73600,
+            "team_return": 13.111561535857618,
+            "coverage_rate": 0.8940217401832342
+          },
+          {
+            "step": 76800,
+            "team_return": 17.964061422739178,
+            "coverage_rate": 0.8682065233588219
+          },
+          {
+            "step": 80000,
+            "team_return": 13.593123964499682,
+            "coverage_rate": 0.8770380485802889
+          },
+          {
+            "step": 83200,
+            "team_return": 11.515624126419425,
+            "coverage_rate": 0.8634510934352875
+          },
+          {
+            "step": 86400,
+            "team_return": 12.6496867146343,
+            "coverage_rate": 0.8747735563665628
+          },
+          {
+            "step": 89600,
+            "team_return": 9.406874000094831,
+            "coverage_rate": 0.8811141364276409
+          },
+          {
+            "step": 92800,
+            "team_return": 13.853123968001455,
+            "coverage_rate": 0.8987771756947041
+          },
+          {
+            "step": 96000,
+            "team_return": 9.460936536546797,
+            "coverage_rate": 0.8763586971908808
+          },
+          {
+            "step": 99200,
+            "team_return": 15.567811438348144,
+            "coverage_rate": 0.8949275389313698
+          },
+          {
+            "step": 102400,
+            "team_return": 24.90906147379428,
+            "coverage_rate": 0.8933423981070518
+          },
+          {
+            "step": 105600,
+            "team_return": 19.13999897427857,
+            "coverage_rate": 0.9144021812826395
+          },
+          {
+            "step": 108800,
+            "team_return": 21.039686548523605,
+            "coverage_rate": 0.9123641364276409
+          },
+          {
+            "step": 112000,
+            "team_return": 24.28812402114272,
+            "coverage_rate": 0.9141757301986217
+          },
+          {
+            "step": 115200,
+            "team_return": 25.421249000821263,
+            "coverage_rate": 0.9146286305040121
+          },
+          {
+            "step": 118400,
+            "team_return": 23.42093653138727,
+            "coverage_rate": 0.9261775482445955
+          },
+          {
+            "step": 121600,
+            "team_return": 24.28937400644645,
+            "coverage_rate": 0.9134963881224394
+          },
+          {
+            "step": 124800,
+            "team_return": 18.174373962450773,
+            "coverage_rate": 0.9130434859544039
+          },
+          {
+            "step": 128000,
+            "team_return": 22.90312410891056,
+            "coverage_rate": 0.9350090641528368
+          },
+          {
+            "step": 131200,
+            "team_return": 17.825311340391636,
+            "coverage_rate": 0.9148550778627396
+          },
+          {
+            "step": 134400,
+            "team_return": 21.160936477594078,
+            "coverage_rate": 0.9107789918780327
+          },
+          {
+            "step": 137600,
+            "team_return": 15.650936608668417,
+            "coverage_rate": 0.9144021850079298
+          },
+          {
+            "step": 140800,
+            "team_return": 23.040624064859003,
+            "coverage_rate": 0.9288949389010668
+          },
+          {
+            "step": 144000,
+            "team_return": 20.516249217558652,
+            "coverage_rate": 0.9196105152368546
+          },
+          {
+            "step": 147200,
+            "team_return": 24.434374024625868,
+            "coverage_rate": 0.9248188436031342
+          },
+          {
+            "step": 150400,
+            "team_return": 26.44281150586903,
+            "coverage_rate": 0.8976449370384216
+          },
+          {
+            "step": 153600,
+            "team_return": 21.08281156839803,
+            "coverage_rate": 0.9182518180459738
+          },
+          {
+            "step": 156800,
+            "team_return": 15.786561509594321,
+            "coverage_rate": 0.92527174949646
+          },
+          {
+            "step": 160000,
+            "team_return": 18.841248872689903,
+            "coverage_rate": 0.9284420367330313
+          }
+        ],
+        [
+          {
+            "step": 3200,
+            "team_return": -42.46593894204125,
+            "coverage_rate": 0.6850090585649014
+          },
+          {
+            "step": 6400,
+            "team_return": -38.28031381033361,
+            "coverage_rate": 0.6600996349006891
+          },
+          {
+            "step": 9600,
+            "team_return": -27.559063693974167,
+            "coverage_rate": 0.6705163083970547
+          },
+          {
+            "step": 12800,
+            "team_return": -31.24281378602609,
+            "coverage_rate": 0.6902173906564713
+          },
+          {
+            "step": 16000,
+            "team_return": -33.85062628472224,
+            "coverage_rate": 0.7092391327023506
+          },
+          {
+            "step": 19200,
+            "team_return": -37.93687630398199,
+            "coverage_rate": 0.6775362342596054
+          },
+          {
+            "step": 22400,
+            "team_return": -44.68343890784308,
+            "coverage_rate": 0.7144474685192108
+          },
+          {
+            "step": 25600,
+            "team_return": -39.57468895800412,
+            "coverage_rate": 0.7447916679084301
+          },
+          {
+            "step": 28800,
+            "team_return": -39.293126246891916,
+            "coverage_rate": 0.7475090585649014
+          },
+          {
+            "step": 32000,
+            "team_return": -38.941876338329166,
+            "coverage_rate": 0.7466032598167658
+          },
+          {
+            "step": 35200,
+            "team_return": -28.834376086946577,
+            "coverage_rate": 0.8088768068701029
+          },
+          {
+            "step": 38400,
+            "team_return": -22.40250115841627,
+            "coverage_rate": 0.8201992716640234
+          },
+          {
+            "step": 41600,
+            "team_return": -24.45375124923885,
+            "coverage_rate": 0.8326539825648069
+          },
+          {
+            "step": 44800,
+            "team_return": -23.222188752144575,
+            "coverage_rate": 0.8442029003053904
+          },
+          {
+            "step": 48000,
+            "team_return": -17.864376170560718,
+            "coverage_rate": 0.837862316519022
+          },
+          {
+            "step": 51200,
+            "team_return": -13.532813586760312,
+            "coverage_rate": 0.8625452946871519
+          },
+          {
+            "step": 54400,
+            "team_return": -7.917813656851649,
+            "coverage_rate": 0.8641304317861795
+          },
+          {
+            "step": 57600,
+            "team_return": -10.562188791576773,
+            "coverage_rate": 0.8937952946871519
+          },
+          {
+            "step": 60800,
+            "team_return": -12.139376251026988,
+            "coverage_rate": 0.8962862454354763
+          },
+          {
+            "step": 64000,
+            "team_return": -10.437501120381057,
+            "coverage_rate": 0.8942481931298971
+          },
+          {
+            "step": 67200,
+            "team_return": -6.321876171045005,
+            "coverage_rate": 0.9252717476338148
+          },
+          {
+            "step": 70400,
+            "team_return": -8.268751237075776,
+            "coverage_rate": 0.8933423943817616
+          },
+          {
+            "step": 73600,
+            "team_return": -12.682501232717186,
+            "coverage_rate": 0.8777173943817616
+          },
+          {
+            "step": 76800,
+            "team_return": -12.497188794892281,
+            "coverage_rate": 0.8980978261679411
+          },
+          {
+            "step": 80000,
+            "team_return": -10.057501219213009,
+            "coverage_rate": 0.895380437374115
+          },
+          {
+            "step": 83200,
+            "team_return": -7.763751320540905,
+            "coverage_rate": 0.9123641382902861
+          },
+          {
+            "step": 86400,
+            "team_return": -3.2396886963397264,
+            "coverage_rate": 0.9001358728855848
+          },
+          {
+            "step": 89600,
+            "team_return": -7.542501119431108,
+            "coverage_rate": 0.8999094292521477
+          },
+          {
+            "step": 92800,
+            "team_return": -6.890938606113195,
+            "coverage_rate": 0.9051177594810724
+          },
+          {
+            "step": 96000,
+            "team_return": -5.055626173969358,
+            "coverage_rate": 0.9130434822291136
+          },
+          {
+            "step": 99200,
+            "team_return": 7.785936314612627,
+            "coverage_rate": 0.9288949389010668
+          },
+          {
+            "step": 102400,
+            "team_return": 1.179998719599098,
+            "coverage_rate": 0.8974184785038233
+          },
+          {
+            "step": 105600,
+            "team_return": -0.1493762587197125,
+            "coverage_rate": 0.9243659488856792
+          },
+          {
+            "step": 108800,
+            "team_return": 6.516561186406761,
+            "coverage_rate": 0.9309329818934202
+          },
+          {
+            "step": 112000,
+            "team_return": 4.3109361650422215,
+            "coverage_rate": 0.9162137769162655
+          },
+          {
+            "step": 115200,
+            "team_return": 7.997186393942684,
+            "coverage_rate": 0.9209692105650902
+          },
+          {
+            "step": 118400,
+            "team_return": 10.251561372540891,
+            "coverage_rate": 0.8974184840917587
+          },
+          {
+            "step": 121600,
+            "team_return": 11.436561145354062,
+            "coverage_rate": 0.9087409526109695
+          },
+          {
+            "step": 124800,
+            "team_return": 16.078748727217317,
+            "coverage_rate": 0.9164402298629284
+          },
+          {
+            "step": 128000,
+            "team_return": 17.003123993519694,
+            "coverage_rate": 0.9234601557254791
+          },
+          {
+            "step": 131200,
+            "team_return": 18.53374882368371,
+            "coverage_rate": 0.919157613068819
+          },
+          {
+            "step": 134400,
+            "team_return": 11.999061216134578,
+            "coverage_rate": 0.9137228317558765
+          },
+          {
+            "step": 137600,
+            "team_return": 7.97843608353287,
+            "coverage_rate": 0.9418025463819504
+          },
+          {
+            "step": 140800,
+            "team_return": 7.174061321653426,
+            "coverage_rate": 0.9334239196032286
+          },
+          {
+            "step": 144000,
+            "team_return": 6.3181237620301545,
+            "coverage_rate": 0.9325181245803833
+          },
+          {
+            "step": 147200,
+            "team_return": 7.581561378668994,
+            "coverage_rate": 0.9359148610383272
+          },
+          {
+            "step": 150400,
+            "team_return": 11.919998848810792,
+            "coverage_rate": 0.9209692142903805
+          },
+          {
+            "step": 153600,
+            "team_return": 9.311248874757439,
+            "coverage_rate": 0.9307065270841122
+          },
+          {
+            "step": 156800,
+            "team_return": 15.189998951740563,
+            "coverage_rate": 0.9386322535574436
+          },
+          {
+            "step": 160000,
+            "team_return": 8.873748836573213,
+            "coverage_rate": 0.9519927632063627
+          }
+        ]
+      ]
+    },
+    "ASRA-MAPPO": {
+      "train_time_mean_s": 451.12437438964844,
+      "normal": {
+        "team_return": 64.07218661857769,
+        "coverage_rate": 0.9007937121158466,
+        "unique_coverage_rate": 0.9997735619544983,
+        "target_captures": 68.375,
+        "energy_std": 0.7878669506796814,
+        "collision_rate": 0.0018359375
+      },
+      "dropout_1": {
+        "team_return": 54.32218678621575,
+        "coverage_rate": 0.8563405847130343,
+        "unique_coverage_rate": 0.9992074370384216,
+        "target_captures": 58.796875,
+        "energy_std": 2.4570672579623634,
+        "collision_rate": 0.02171875
+      },
+      "obs_noise_0.2": {
+        "team_return": 57.20843633101322,
+        "coverage_rate": 0.8840862837899477,
+        "unique_coverage_rate": 0.9997735619544983,
+        "target_captures": 66.046875,
+        "energy_std": 0.6040976218289925,
+        "collision_rate": 0.002890625
+      },
+      "cross_play": {
+        "team_return": 63.44203073508106,
+        "coverage_rate": 0.8838224702468142,
+        "unique_coverage_rate": 0.9994338750839233,
+        "target_captures": 65.734375,
+        "energy_std": 0.8476286003676237,
+        "collision_rate": 0.0026562499999999998
+      },
+      "curves": [
+        [
+          {
+            "step": 3200,
+            "team_return": -43.63531363848597,
+            "coverage_rate": 0.6748188454657793
+          },
+          {
+            "step": 6400,
+            "team_return": -38.84343875199556,
+            "coverage_rate": 0.6951992735266685
+          },
+          {
+            "step": 9600,
+            "team_return": -33.13968889322132,
+            "coverage_rate": 0.6902173943817616
+          },
+          {
+            "step": 12800,
+            "team_return": -28.596251409500837,
+            "coverage_rate": 0.6775362323969603
+          },
+          {
+            "step": 16000,
+            "team_return": -16.639688870403916,
+            "coverage_rate": 0.7271286249160767
+          },
+          {
+            "step": 19200,
+            "team_return": -13.543126242700964,
+            "coverage_rate": 0.7083333358168602
+          },
+          {
+            "step": 22400,
+            "team_return": -5.450313743203878,
+            "coverage_rate": 0.7346014529466629
+          },
+          {
+            "step": 25600,
+            "team_return": 0.5971862385049462,
+            "coverage_rate": 0.7538496386259794
+          },
+          {
+            "step": 28800,
+            "team_return": 7.2262486959807575,
+            "coverage_rate": 0.7762681115418673
+          },
+          {
+            "step": 32000,
+            "team_return": 14.414373808074743,
+            "coverage_rate": 0.7932518105953932
+          },
+          {
+            "step": 35200,
+            "team_return": 19.18218652298674,
+            "coverage_rate": 0.8115942012518644
+          },
+          {
+            "step": 38400,
+            "team_return": 26.03499889327213,
+            "coverage_rate": 0.8439764492213726
+          },
+          {
+            "step": 41600,
+            "team_return": 30.894373841118068,
+            "coverage_rate": 0.858695650473237
+          },
+          {
+            "step": 44800,
+            "team_return": 35.424373865593225,
+            "coverage_rate": 0.8754529058933258
+          },
+          {
+            "step": 48000,
+            "team_return": 38.41406143363565,
+            "coverage_rate": 0.8836050722748041
+          },
+          {
+            "step": 51200,
+            "team_return": 44.050623760093,
+            "coverage_rate": 0.9153079800307751
+          },
+          {
+            "step": 54400,
+            "team_return": 41.92749880347401,
+            "coverage_rate": 0.9245924018323421
+          },
+          {
+            "step": 57600,
+            "team_return": 43.88531134650111,
+            "coverage_rate": 0.9338768236339092
+          },
+          {
+            "step": 60800,
+            "team_return": 45.74249903019518,
+            "coverage_rate": 0.9298007301986217
+          },
+          {
+            "step": 64000,
+            "team_return": 47.46312404470518,
+            "coverage_rate": 0.9325181245803833
+          },
+          {
+            "step": 67200,
+            "team_return": 49.27718639932573,
+            "coverage_rate": 0.9408967476338148
+          },
+          {
+            "step": 70400,
+            "team_return": 48.15468660695478,
+            "coverage_rate": 0.9445199351757765
+          },
+          {
+            "step": 73600,
+            "team_return": 51.15281150722876,
+            "coverage_rate": 0.9139492828398943
+          },
+          {
+            "step": 76800,
+            "team_return": 51.62468659039587,
+            "coverage_rate": 0.9354619644582272
+          },
+          {
+            "step": 80000,
+            "team_return": 50.50281150219962,
+            "coverage_rate": 0.931159432977438
+          },
+          {
+            "step": 83200,
+            "team_return": 52.55812404025346,
+            "coverage_rate": 0.9243659488856792
+          },
+          {
+            "step": 86400,
+            "team_return": 52.675936441868544,
+            "coverage_rate": 0.9225543588399887
+          },
+          {
+            "step": 89600,
+            "team_return": 54.109999110456556,
+            "coverage_rate": 0.9189311657100916
+          },
+          {
+            "step": 92800,
+            "team_return": 52.7396864015609,
+            "coverage_rate": 0.920516312122345
+          },
+          {
+            "step": 96000,
+            "team_return": 54.025311558973044,
+            "coverage_rate": 0.9241394996643066
+          },
+          {
+            "step": 99200,
+            "team_return": 54.28031152114272,
+            "coverage_rate": 0.9313858784735203
+          },
+          {
+            "step": 102400,
+            "team_return": 55.2949990965426,
+            "coverage_rate": 0.9254981987178326
+          },
+          {
+            "step": 105600,
+            "team_return": 55.52124924445525,
+            "coverage_rate": 0.9361413158476353
+          },
+          {
+            "step": 108800,
+            "team_return": 57.83343667443842,
+            "coverage_rate": 0.9336503706872463
+          },
+          {
+            "step": 112000,
+            "team_return": 58.07624916732311,
+            "coverage_rate": 0.9277626890689135
+          },
+          {
+            "step": 115200,
+            "team_return": 57.475624090991914,
+            "coverage_rate": 0.9168931264430285
+          },
+          {
+            "step": 118400,
+            "team_return": 57.82281170738861,
+            "coverage_rate": 0.9279891401529312
+          },
+          {
+            "step": 121600,
+            "team_return": 59.96468666056171,
+            "coverage_rate": 0.9307065308094025
+          },
+          {
+            "step": 124800,
+            "team_return": 59.748749148100615,
+            "coverage_rate": 0.9146286305040121
+          },
+          {
+            "step": 128000,
+            "team_return": 58.12937418045476,
+            "coverage_rate": 0.9245923981070518
+          },
+          {
+            "step": 131200,
+            "team_return": 61.55093671148643,
+            "coverage_rate": 0.9273097924888134
+          },
+          {
+            "step": 134400,
+            "team_return": 62.719686603639275,
+            "coverage_rate": 0.9370471071451902
+          },
+          {
+            "step": 137600,
+            "team_return": 62.51656190119684,
+            "coverage_rate": 0.9363677594810724
+          },
+          {
+            "step": 140800,
+            "team_return": 62.553749105427414,
+            "coverage_rate": 0.9476902261376381
+          },
+          {
+            "step": 144000,
+            "team_return": 64.00687430566177,
+            "coverage_rate": 0.9359148666262627
+          },
+          {
+            "step": 147200,
+            "team_return": 63.15656188223511,
+            "coverage_rate": 0.9495018199086189
+          },
+          {
+            "step": 150400,
+            "team_return": 63.557811916805804,
+            "coverage_rate": 0.9329710230231285
+          },
+          {
+            "step": 153600,
+            "team_return": 62.557499282993376,
+            "coverage_rate": 0.9327445775270462
+          },
+          {
+            "step": 156800,
+            "team_return": 64.35031192749739,
+            "coverage_rate": 0.9266304448246956
+          },
+          {
+            "step": 160000,
+            "team_return": 62.68874937808141,
+            "coverage_rate": 0.9334239177405834
+          }
+        ],
+        [
+          {
+            "step": 3200,
+            "team_return": -42.46593894204125,
+            "coverage_rate": 0.6850090585649014
+          },
+          {
+            "step": 6400,
+            "team_return": -35.273751344531775,
+            "coverage_rate": 0.6621376797556877
+          },
+          {
+            "step": 9600,
+            "team_return": -29.382501125335693,
+            "coverage_rate": 0.6757246423512697
+          },
+          {
+            "step": 12800,
+            "team_return": -19.56343872565776,
+            "coverage_rate": 0.7452445682138205
+          },
+          {
+            "step": 16000,
+            "team_return": -13.594376323744655,
+            "coverage_rate": 0.7259963788092136
+          },
+          {
+            "step": 19200,
+            "team_return": -7.365626167040318,
+            "coverage_rate": 0.7214673906564713
+          },
+          {
+            "step": 22400,
+            "team_return": -1.4334388230927289,
+            "coverage_rate": 0.7862318810075521
+          },
+          {
+            "step": 25600,
+            "team_return": 1.1171861016191542,
+            "coverage_rate": 0.7735507283359766
+          },
+          {
+            "step": 28800,
+            "team_return": 7.930623698513955,
+            "coverage_rate": 0.8029891289770603
+          },
+          {
+            "step": 32000,
+            "team_return": 13.969373640138656,
+            "coverage_rate": 0.7780797034502029
+          },
+          {
+            "step": 35200,
+            "team_return": 22.18124875659123,
+            "coverage_rate": 0.8405797109007835
+          },
+          {
+            "step": 38400,
+            "team_return": 25.41468639438972,
+            "coverage_rate": 0.8152173832058907
+          },
+          {
+            "step": 41600,
+            "team_return": 28.536248807329684,
+            "coverage_rate": 0.8444293513894081
+          },
+          {
+            "step": 44800,
+            "team_return": 38.45062395138666,
+            "coverage_rate": 0.872961962595582
+          },
+          {
+            "step": 48000,
+            "team_return": 40.68437360599637,
+            "coverage_rate": 0.8663949277251959
+          },
+          {
+            "step": 51200,
+            "team_return": 38.68656120169908,
+            "coverage_rate": 0.8566576074808836
+          },
+          {
+            "step": 54400,
+            "team_return": 42.93343657068908,
+            "coverage_rate": 0.8788496386259794
+          },
+          {
+            "step": 57600,
+            "team_return": 45.41843633912504,
+            "coverage_rate": 0.8858695663511753
+          },
+          {
+            "step": 60800,
+            "team_return": 44.8609363748692,
+            "coverage_rate": 0.8876811675727367
+          },
+          {
+            "step": 64000,
+            "team_return": 48.68624886358157,
+            "coverage_rate": 0.9110054429620504
+          },
+          {
+            "step": 67200,
+            "team_return": 48.711561385542154,
+            "coverage_rate": 0.8992300778627396
+          },
+          {
+            "step": 70400,
+            "team_return": 48.157186462543905,
+            "coverage_rate": 0.9037590641528368
+          },
+          {
+            "step": 73600,
+            "team_return": 51.01687381369993,
+            "coverage_rate": 0.9302536342293024
+          },
+          {
+            "step": 76800,
+            "team_return": 50.7181236082688,
+            "coverage_rate": 0.9105525445193052
+          },
+          {
+            "step": 80000,
+            "team_return": 53.204373789485544,
+            "coverage_rate": 0.8951539900153875
+          },
+          {
+            "step": 83200,
+            "team_return": 51.719686263240874,
+            "coverage_rate": 0.9277626909315586
+          },
+          {
+            "step": 86400,
+            "team_return": 55.70562371471897,
+            "coverage_rate": 0.940217399969697
+          },
+          {
+            "step": 89600,
+            "team_return": 54.12156136985868,
+            "coverage_rate": 0.9300271831452847
+          },
+          {
+            "step": 92800,
+            "team_return": 53.59656138904393,
+            "coverage_rate": 0.9370471145957708
+          },
+          {
+            "step": 96000,
+            "team_return": 57.720311200246215,
+            "coverage_rate": 0.9350090716034174
+          },
+          {
+            "step": 99200,
+            "team_return": 58.85343649843708,
+            "coverage_rate": 0.9273097924888134
+          },
+          {
+            "step": 102400,
+            "team_return": 58.0999988517724,
+            "coverage_rate": 0.9225543588399887
+          },
+          {
+            "step": 105600,
+            "team_return": 57.48906149249524,
+            "coverage_rate": 0.9465579800307751
+          },
+          {
+            "step": 108800,
+            "team_return": 60.70218656165525,
+            "coverage_rate": 0.9467844311147928
+          },
+          {
+            "step": 112000,
+            "team_return": 60.84531116997823,
+            "coverage_rate": 0.9130434859544039
+          },
+          {
+            "step": 115200,
+            "team_return": 60.828123833518475,
+            "coverage_rate": 0.94134964607656
+          },
+          {
+            "step": 118400,
+            "team_return": 59.54281131410971,
+            "coverage_rate": 0.9386322554200888
+          },
+          {
+            "step": 121600,
+            "team_return": 61.45249889791012,
+            "coverage_rate": 0.9205163139849901
+          },
+          {
+            "step": 124800,
+            "team_return": 62.92124881781638,
+            "coverage_rate": 0.9313858784735203
+          },
+          {
+            "step": 128000,
+            "team_return": 63.06343618314713,
+            "coverage_rate": 0.9284420385956764
+          },
+          {
+            "step": 131200,
+            "team_return": 62.82468637544662,
+            "coverage_rate": 0.9345561675727367
+          },
+          {
+            "step": 134400,
+            "team_return": 62.0599988149479,
+            "coverage_rate": 0.9327445719391108
+          },
+          {
+            "step": 137600,
+            "team_return": 60.93624881003052,
+            "coverage_rate": 0.9282155856490135
+          },
+          {
+            "step": 140800,
+            "team_return": 64.50812417967245,
+            "coverage_rate": 0.9293478354811668
+          },
+          {
+            "step": 144000,
+            "team_return": 63.28031149832532,
+            "coverage_rate": 0.9309329800307751
+          },
+          {
+            "step": 147200,
+            "team_return": 66.34218656644225,
+            "coverage_rate": 0.9427083376795053
+          },
+          {
+            "step": 150400,
+            "team_return": 64.81843635812402,
+            "coverage_rate": 0.9241394978016615
+          },
+          {
+            "step": 153600,
+            "team_return": 63.31531183049083,
+            "coverage_rate": 0.9223279058933258
+          },
+          {
+            "step": 156800,
+            "team_return": 66.82624898990616,
+            "coverage_rate": 0.9331974778324366
+          },
+          {
+            "step": 160000,
+            "team_return": 65.98062415421009,
+            "coverage_rate": 0.9266304466873407
+          }
+        ]
+      ]
+    }
+  },
+  "unified_infer_ms_per_step": {
+    "MAPPO": 2.420707700002822,
+    "GAT-MAPPO": 5.367295499992906,
+    "DrIGM-QMIX(TV)": 1.2103597999957856,
+    "SRPO(tau=10)": 2.4435215999983484,
+    "SR-GAT-MAPPO(tau=10)": 5.370077699990361,
+    "ASRA-MAPPO": 5.410767299996223
+  }
+}

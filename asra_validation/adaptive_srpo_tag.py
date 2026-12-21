@@ -38,7 +38,9 @@ def cosine_kl_target(progress: float, kl_start: float, kl_end: float) -> float:
 
 
 class AdaptiveDualTau:
-    def __init__(self, tau_init=1.0, eta_lam=0.2, lam_min=0.01, lam_max=200.0):
+    """Lagrangian dual multiplier lambda_t = 1 / tau_t driven by normalized relative KL feedback."""
+
+    def __init__(self, tau_init=2.0, eta_lam=0.35, lam_min=0.01, lam_max=500.0):
         self.log_lam_min = math.log(lam_min)
         self.log_lam_max = math.log(lam_max)
         self.log_lam = float(np.clip(math.log(1.0 / tau_init), self.log_lam_min, self.log_lam_max))
@@ -53,9 +55,10 @@ class AdaptiveDualTau:
         return 1.0 / self.lam
 
     def update(self, actual_kl: float, target_kl: float) -> float:
+        rel_err = float(np.clip((actual_kl - target_kl) / max(target_kl, 1e-3), -1.0, 2.0))
         self.log_lam = float(
             np.clip(
-                self.log_lam + self.eta_lam * (actual_kl - target_kl),
+                self.log_lam + self.eta_lam * rel_err,
                 self.log_lam_min,
                 self.log_lam_max,
             )
@@ -95,7 +98,7 @@ def ppo_update_adversary_adaptive(adv_pi, ref_pi, opt_adv, obs_other, act_other,
     return actual_kl
 
 
-def train_adaptive_chasers(seed, runner, total_steps, kl_start, kl_end, eta_lam, ent_coef, device, tau_init=1.0, num_envs=16, rollout_len=100, lr=3e-4):
+def train_adaptive_chasers(seed, runner, total_steps, kl_start, kl_end, eta_lam, ent_coef, device, tau_init=2.0, num_envs=16, rollout_len=100, lr=3e-4):
     set_seed(seed)
     pis = [PolicyNet(14, 5, 128).to(device) for _ in range(2)]
     vs = [ValueNet(14, 128).to(device) for _ in range(2)]
@@ -106,7 +109,7 @@ def train_adaptive_chasers(seed, runner, total_steps, kl_start, kl_end, eta_lam,
     opt_v = [torch.optim.Adam(v.parameters(), lr=lr, eps=1e-5) for v in vs]
     opt_adv = [torch.optim.Adam(a.parameters(), lr=lr, eps=1e-5) for a in adv_pis]
 
-    dual = AdaptiveDualTau(tau_init=tau_init, eta_lam=eta_lam, lam_min=0.01, lam_max=200.0)
+    dual = AdaptiveDualTau(tau_init=tau_init, eta_lam=eta_lam, lam_min=0.01, lam_max=500.0)
     half = num_envs // 2
     vecs = [VecSimpleTag(half, 100, seed * 10 + 1), VecSimpleTag(half, 100, seed * 10 + 2)]
     states = [v.reset() for v in vecs]
@@ -201,7 +204,9 @@ def main():
     parser.add_argument("--tag", type=str, default="A1")
     parser.add_argument("--kl-start", type=float, default=0.15)
     parser.add_argument("--kl-end", type=float, default=0.01)
-    parser.add_argument("--eta-lam", type=float, default=0.2)
+    parser.add_argument("--eta-lam", type=float, default=0.35)
+    parser.add_argument("--tau-init", type=float, default=2.0)
+    parser.add_argument("--prefix", type=str, default="")
     parser.add_argument("--num-seeds", type=int, default=5)
     parser.add_argument("--total-steps", type=int, default=320000)
     parser.add_argument("--ent-coef", type=float, default=0.01)
@@ -224,13 +229,14 @@ def main():
         pis, logs, dt = train_adaptive_chasers(
             200 + s, runner_seen, args.total_steps,
             args.kl_start, args.kl_end, args.eta_lam, args.ent_coef, device,
+            tau_init=args.tau_init,
         )
         agents.append((f"ASRA-{args.tag}-{s}", pis[0], pis[1]))
         all_logs.append(logs)
         times.append(dt)
 
     # Save dynamics CSV
-    csv_path = os.path.join(args.out_dir, f"tag_{args.tag}_tau_kl_dynamics.csv")
+    csv_path = os.path.join(args.out_dir, f"{args.prefix}tag_{args.tag}_tau_kl_dynamics.csv")
     with open(csv_path, "w", newline="", encoding="utf-8") as f:
         w = csv.writer(f)
         w.writerow(["step", "tau_t_mean", "tau_t_std", "actual_kl_mean", "actual_kl_std", "target_kl", "ep_return_mean"])
@@ -265,7 +271,7 @@ def main():
         "M_seen": M_seen.tolist(),
         "M_unseen": M_unseen.tolist(),
     }
-    out_json = os.path.join(args.out_dir, f"tag_{args.tag}_summary.json")
+    out_json = os.path.join(args.out_dir, f"{args.prefix}tag_{args.tag}_summary.json")
     with open(out_json, "w", encoding="utf-8") as f:
         json.dump(res, f, indent=2)
     print(f"=== Tag {args.tag} Done ===", flush=True)
