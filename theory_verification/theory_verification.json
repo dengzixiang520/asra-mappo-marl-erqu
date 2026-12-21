@@ -1,0 +1,73 @@
+{
+  "paper1_drigm": {
+    "example_1": {
+      "Q_rob_tot": [
+        [
+          0.7,
+          0.4
+        ],
+        [
+          0.6,
+          0.7
+        ]
+      ],
+      "rob_opt_actions": [
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          2
+        ]
+      ],
+      "naive_q1": [
+        0.0,
+        0.1
+      ],
+      "naive_q2": [
+        0.5,
+        0.4
+      ],
+      "naive_greedy": [
+        2,
+        1
+      ],
+      "naive_satisfies_DrIGM": false,
+      "thm1_anchored_11_greedy": [
+        1,
+        2
+      ],
+      "thm1_anchored_22_greedy": [
+        2,
+        1
+      ],
+      "thm1_satisfies_DrIGM": false
+    },
+    "example_2": {
+      "P1_additivity_residual": -0.19999999999999996,
+      "P1_admits_VDN": false,
+      "P2_additivity_residual": 0.0,
+      "P2_admits_VDN": true
+    }
+  },
+  "paper2_srpo": {
+    "example_4_2": {
+      "util_at_tau_0": -0.8611111111111112,
+      "peak_tau": 0.5025125628140703,
+      "peak_util": -0.8500004048435482,
+      "shared_reward_tau_0": -0.5555555555555556,
+      "shared_reward_tau_1_5": -0.5548148231004127
+    },
+    "example_4_6": {
+      "bifurcation_tau": 0.8300000000000001,
+      "tau_0_upper_lower_pC": [
+        0.8832804852572657,
+        0.19522618924933893
+      ],
+      "tau_0_free_riding_delta": 0.2752217184031707,
+      "tau_1_5_pC": 0.6296755622553274
+    },
+    "plot_path": "d:\\erqu\\theory_verification\\paper2_fig1_repro.png"
+  }
+}

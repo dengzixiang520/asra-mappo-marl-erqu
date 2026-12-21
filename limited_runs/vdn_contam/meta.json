@@ -1,0 +1,10 @@
+{
+  "run_id": "vdn_contam",
+  "alg": "vdn",
+  "rho": 0.008,
+  "device": "cuda",
+  "num_episodes": 180,
+  "elapsed_sec": 1262.12,
+  "final_10ep_mean_reward": -45923.78284306101,
+  "run_dir": "d:\\erqu\\limited_runs\\vdn_contam"
+}

@@ -1,0 +1,10 @@
+{
+  "run_id": "vdn_nonrobust",
+  "alg": "vdn",
+  "rho": 0.0,
+  "device": "cuda",
+  "num_episodes": 180,
+  "elapsed_sec": 1262.55,
+  "final_10ep_mean_reward": -29126.08696890865,
+  "run_dir": "d:\\erqu\\limited_runs\\vdn_nonrobust"
+}

@@ -1,0 +1,57 @@
+# Python & virtual environments
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.egg-info/
+.venv/
+venv/
+env/
+.uv-cache/
+.pytest_cache/
+.mypy_cache/
+
+# Model weights & checkpoints (strictly excluded)
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+*.bin
+*.onnx
+*.h5
+*.hdf5
+checkpoints/
+network_parameter/
+
+# Serialized data, arrays & large archives
+*.pkl
+*.pickle
+*.npy
+*.npz
+*.parquet
+*.feather
+*.zip
+*.tar
+*.tar.gz
+*.7z
+
+# Paper PDFs (strictly excluded)
+*.pdf
+
+# Logs & TensorBoard event files
+*.log
+events.out.tfevents.*
+**/tensorboard/
+**/tb/
+**/logs/
+limited_runs/*/results.pkl
+robust-coMARL/logs/
+robust-coMARL/results/
+robust-coMARL/results_seeds_*/
+
+# OS / Editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/

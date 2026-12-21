@@ -1,0 +1,10 @@
+{
+  "run_id": "vdn_tv",
+  "alg": "vdn_g",
+  "rho": 0.5,
+  "device": "cuda",
+  "num_episodes": 180,
+  "elapsed_sec": 2372.85,
+  "final_10ep_mean_reward": -12943.45455920292,
+  "run_dir": "d:\\erqu\\limited_runs\\vdn_tv"
+}
