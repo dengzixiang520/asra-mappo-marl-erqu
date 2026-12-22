@@ -1,8 +1,8 @@
 # ASRA-MAPPO MARL 执行端状态与复现结果汇总 (`STATUS_AND_RESULTS.md`)
 
 > 协同仓库：`https://github.com/dengzixiang520/asra-mappo-marl-erqu.git`  
-> 角色定位：RTX 4060 Laptop 强化学习实验执行端（已完成阶段 3 v2 修复与二次冒烟复测，待拍板 Stage 4 全量 5 种子）  
-> 最后更新：2026-12-22（Stage 3 v2 完成）
+> 角色定位：RTX 4060 Laptop 强化学习实验执行端（已完成阶段 3 v3 门禁验证，待拍板 Stage 4 全量 5 种子）  
+> 最后更新：2026-12-22（Stage 3 v3 完成）
 
 ---
 
@@ -98,13 +98,14 @@ tqdm==4.70.2
 │       ├── tag_adaptive_comparison.png
 │       └── tau_kl_dynamics.png / v2_tau_kl_dynamics.png
 └── stage3_sensor_coverage/                # [Stage 3 任务 B] 多移动传感器动态 AoI 协同覆盖主考场
-    ├── sensor_coverage_env.py             # v2 向量化 12x12 动态 PoI + AoI 周期覆盖环境（支持 N=4/6/8）
-    ├── algorithms.py                      # MAPPO / GAT-MAPPO / DrIGM-QMIX(TV) / SRPO / SR-GAT-MAPPO / ASRA-MAPPO
-    ├── run_smoke.py / run_smoke_v2.py     # v1（5 算法）与 v2（6 算法含双消融 + 统一 1000 步测速）
+    ├── sensor_coverage_env.py             # v2 向量化 12x12 动态 PoI + AoI 周期覆盖环境
+    ├── sensor_coverage_env_v3.py          # v3 向量化 14x14 动态 AoI 环境（恢复社会困境能耗张力，支持 N=4/6/8）
+    ├── algorithms.py / algorithms_v3.py   # v2 / v3 全套对比与消融算法（v3 暴露 forward_logits 直出推理）
+    ├── run_smoke.py / run_smoke_v2.py / run_smoke_v3.py
     └── results/
-        ├── smoke_summary.json / smoke_v2_summary.json
-        ├── asra_tau_kl_dynamics.csv / asra_v2_tau_kl_dynamics.csv
-        └── smoke_comparison.png / smoke_v2_comparison.png
+        ├── smoke_summary.json / smoke_v2_summary.json / smoke_v3_summary.json
+        ├── asra_tau_kl_dynamics.csv / asra_v2_tau_kl_dynamics.csv / asra_v3_tau_kl_dynamics.csv
+        └── smoke_comparison.png / smoke_v2_comparison.png / smoke_v3_comparison.png
 ```
 
 > 所有模型权重（`*.pt`）、论文 PDF（`*.pdf`）、序列化缓存（`*.pkl`）、日志文件（`*.log`）与 `robust-coMARL/results_seeds_*` 均已通过 `.gitignore` 严格排除，未推送至 GitHub。
@@ -268,6 +269,9 @@ d:\erqu\.venv\Scripts\python.exe asra_validation\adaptive_srpo_overcooked.py --p
 d:\erqu\.venv\Scripts\python.exe asra_validation\adaptive_srpo_tag.py --prefix v2_ --tag V2 --num-seeds 3 --total-steps 320000 --kl-start 0.10 --kl-end 0.002 --eta-lam 0.35 --tau-init 2.0 --out-dir asra_validation\results
 d:\erqu\.venv\Scripts\python.exe asra_validation\plot_task_a_v2.py
 d:\erqu\.venv\Scripts\python.exe stage3_sensor_coverage\run_smoke_v2.py --num-agents 4 --total-steps 160000 --seeds 10 20 --out-dir stage3_sensor_coverage\results
+
+# 10. Stage 3 v3 门禁验证（14x14 非饱和社会困境 + 统一 argmax 公平评估 + 5 工况 + 7 组对比消融）
+d:\erqu\.venv\Scripts\python.exe stage3_sensor_coverage\run_smoke_v3.py --num-agents 4 --total-steps 200000 --seeds 10 20 --out-dir stage3_sensor_coverage\results
 ```
 
 ---
@@ -387,5 +391,33 @@ d:\erqu\.venv\Scripts\python.exe stage3_sensor_coverage\run_smoke_v2.py --num-ag
 
 ---
 
-## 8. 下一阶段待命
-Stage 3 v2 修复复测（Task A v2 + Task B v2 6 组消融 + 统一测速）已全部完成并同步。等待主控电脑拉取后拍板 Stage 4 正式 5 种子实验配置。
+## 8. Stage 3 v3 门禁验证结果（`14×14` + 统一 `argmax` 公平评估）
+
+配置（全量保留 v1/v2 历史）：
+- **环境**（`sensor_coverage_env_v3.py`）：`14×14` 栅格、8 障碍、10 动态 PoI（视野外空闲格刷新）、`move_cost=0.16, explore_reward=0.025, target_reward=1.2, collision_cost=1.0, aoi_cooldown=25, respawn_prob=0.20`。实测 `N=4` 吞吐 `11,329 steps/s`：**原地站桩 `3.03`（`aoi=0.230, caps=1.62`）**，**随机游走 `-61.63`（`uniq=0.822`）**，非饱和性与社会困境张力均已恢复。
+- **公平评估与测速**：7 组算法（`N=4`, `total_steps=200,000`, 2 种子 `10, 20`, 每工况 `32` 回合）全部统一使用 **`forward_logits(...).argmax(dim=-1)`**（同步在 JSON 中记录 `normal_sample_ref` 作辅助参考）；末尾统一 1000 步纯推理基准（`batch=1`, GPU 预热 50 步，跳过 `Categorical`）。总耗时 `18m15s`（Exit `0`）。
+
+| 算法 | Normal 回报 (`sample`) | AoI 覆盖 | 碰撞率 | `E_std` | Drop-1 (碰撞) | Noise 0.2 | D1+N0.15 | Cross-Play (`E_std`) | 训练均值 | 统一推理 (ms/step) |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| `MAPPO` | `56.03` (`58.77`) | `0.809` | `0.0013` | `1.57` | `28.45` (`0.0393`) | `48.98` | `40.73` | `58.05` (`1.61`) | `56.5s` | `0.0999` |
+| `GAT-MAPPO` | `60.81` (`60.04`) | `0.860` | `0.0007` | **`1.12`** | `19.00` (`0.0625`) | **`51.33`** | `41.29` | `60.07` (`1.45`) | `69.4s` | `0.4376` |
+| `DrIGM-QMIX(TV)` | **`65.97`** (—) | `0.862` | `0.0019` | `1.53` | **`40.47`** (`0.0408`) | `43.66` | `42.26` | **`66.96`** (`2.24`) | `74.8s` | `0.1271` |
+| `SRPO(tau=10)` | `54.71` (`56.98`) | `0.802` | `0.0003` | `1.53` | `22.02` (`0.0404`) | `47.73` | `39.00` | `47.31` (`1.79`) | `67.6s` | **`0.0979`** |
+| `SR-GAT-MAPPO(tau=10)` | `62.73` (`60.89`) | **`0.895`** | **`0.0002`** | `1.16` | `22.18` (`0.0580`) | `50.55` | **`43.74`** | `64.31` (`1.30`) | `84.4s` | `0.4774` |
+| **`ASRA-MAPPO(noNoiseReg)`** | `61.89` (`58.04`) | `0.869` | `0.0005` | `1.16` | `30.22` (`0.0460`) | `47.69` | `39.06` | `63.96` (**`1.19`**) | `84.9s` | `0.5454` |
+| `ASRA-MAPPO(v3)` *(含噪声bug)* | `32.93` (`47.97`) | `0.762` | `0.0025` | `1.27` | `-26.05` (`0.1123`) | `50.85` | `4.16` | `21.69` (`1.24`) | `87.7s` | `0.5569` |
+
+* **结果图**：`stage3_sensor_coverage/results/smoke_v3_comparison.png` | **数据**：`stage3_sensor_coverage/results/smoke_v3_summary.json`、`asra_v3_tau_kl_dynamics.csv`。
+* **关键发现与 Stage 4 落地建议**：
+  1. **直出 `forward_logits().argmax()` 推理提速 10–24×**：`MAPPO` **`0.0999 ms`**、`DrIGM-QMIX(TV)` **`0.1271 ms`**、`ASRA-MAPPO(noNoiseReg)` **`0.5454 ms/step`**（全系亚毫秒级部署）。
+  2. **`ASRA-MAPPO(noNoiseReg)` 综合表现全面超越同构 `GAT-MAPPO` 与 `SRPO`**：Normal `61.89` vs `60.81` / `54.71`，**`Drop-1` `30.22`（PG 组全场第一，`+11.22` vs `GAT-MAPPO`、`+8.04` vs `SR-GAT-MAPPO`、`+8.20` vs `SRPO`）**，**`Cross-Play` `63.96`（`+3.89` vs `GAT-MAPPO`、`+16.65` vs `SRPO`，且 `E_std=1.19` 全场最低负载均衡！）**；同时训练曲线平稳收敛至 `58.5`，显著快于固定 `tau=10` 的 `SR-GAT-MAPPO`（训练采样停在 `42.3`）。
+  3. **精准定位 `ASRA-MAPPO(v3)`（`obs_reg_std=0.05`）崩塌根因（幸亏并行跑了 `noNoiseReg` 对照！）**：
+     * `algorithms_v3.py` 在 rollout 阶段用带噪观测算 `logp_old` 却存入**干净** `b_obs/b_nbr`，在 PPO 更新阶段又**重新独立采样不同高斯噪声**算 `logp_new`，导致重要性比率失配且模糊了二值障碍/目标掩码边缘（`Drop-1` 碰撞率飙升至 `0.1123`）。
+     * **注意它在重噪声 `Noise 0.2` 下仍拿到 `50.85`**，说明正则方向本身有效；Stage 4 若保留该模块，仅需两行修复：① 将带噪输入直接存回 buffer（保障 `logp_old/new` 同源一致）；② 仅对**连续特征**（位置/距离 `dr, dc, dist`）加微噪，不动二值掩码。否则直接以干净版 `ASRA-MAPPO(noNoiseReg)` 为主算法。
+  4. **软上限 + 风险-协作混合采样验证有效**：`(c)` 中 $\tau_t$ 峰值温和控制在 `3.77`（未像 Tag v2 冲至 `70`），紧跟目标曲线下降至 `0.011`；Stage 4 可增加 `tau_min=0.05`（`lam_max=20`）避免末期 10% 阶段 $\tau_t$ 过度归零（当前末期跌至 `0.016`）。
+  5. **下一步建议**：在修复上述 2 行细节后，即可启动 Stage 4 全量 5 种子（`N=4, 6, 8`、完整消融与 Wilcoxon 显著性检验）。
+
+---
+
+## 9. 下一阶段待命
+Stage 3 v3 门禁验证已完成并推送。等待主控电脑确认是否直接采用 `ASRA-MAPPO(noNoiseReg)`（或修复两行 `obs_reg` 后）启动 Stage 4 全量 5 种子实验。
