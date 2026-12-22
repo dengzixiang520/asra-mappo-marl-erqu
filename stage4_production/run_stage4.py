@@ -61,6 +61,7 @@ PALETTE = {
     "TimeDecay-GAT": "#3182ce",
     "ASRA(w/o RiskMix)": "#38b2ac",
     "ASRA(w/o NoiseReg)": "#68d391",
+    "ASRA(+NoiseReg)": "#68d391",
 }
 
 
@@ -292,14 +293,16 @@ def main():
     # EXP 3: Ablation Chain (N=4, 5 seeds) + kl_start Sensitivity
     # ============================================================
     print("\n==================== EXP 3: Ablation & Sensitivity (N=4) ====================", flush=True)
+    reg_ab_label = "ASRA(+NoiseReg)" if args.asra_key == "asra_mappo_noreg" else "ASRA(w/o NoiseReg)"
+    reg_ab_key = "asra_mappo_fixedreg" if args.asra_key == "asra_mappo_noreg" else "asra_mappo_noreg"
     ablation_defs = [
         ("GAT-MAPPO",           "gat_mappo",             {}),
         ("SR-GAT(tau=0.5)",     "sr_gat_mappo",          {"fixed_tau": 0.5}),
         ("SR-GAT(tau=10)",      "sr_gat_mappo",          {"fixed_tau": 10.0}),
         ("SR-GAT(tau=50)",      "sr_gat_mappo",          {"fixed_tau": 50.0}),
         ("TimeDecay-GAT",       "timedecay_gat_mappo",   {}),
-        ("ASRA(w/o RiskMix)",   "asra_mappo_noriskmix",  asra_base_kw),
-        ("ASRA(w/o NoiseReg)",  "asra_mappo_noreg",      asra_base_kw),
+        ("ASRA(w/o RiskMix)",   "asra_mappo_noriskmix",  dict(asra_base_kw, obs_reg_std=0.0)),
+        (reg_ab_label,          reg_ab_key,              asra_base_kw),
     ]
     exp3 = {
         "ablations": {
@@ -454,7 +457,7 @@ def main():
 
     # Fig 4: 3-panel Ablation + tau/KL dynamics + kl_start sensitivity
     fig, axes = plt.subplots(1, 3, figsize=(16.8, 4.6))
-    ab_order = ["MAPPO", "GAT-MAPPO", "SR-GAT(tau=0.5)", "SR-GAT(tau=10)", "SR-GAT(tau=50)", "TimeDecay-GAT", "ASRA(w/o RiskMix)", "ASRA(w/o NoiseReg)", "ASRA-MAPPO"]
+    ab_order = ["MAPPO", "GAT-MAPPO", "SR-GAT(tau=0.5)", "SR-GAT(tau=10)", "SR-GAT(tau=50)", "TimeDecay-GAT", "ASRA(w/o RiskMix)", reg_ab_label, "ASRA-MAPPO"]
     ax = axes[0]
     y_pos = np.arange(len(ab_order))
     norm_v = [exp3["ablations"][k]["normal"]["team_return"] for k in ab_order]
@@ -488,14 +491,15 @@ def main():
     ax.grid(True, alpha=0.25)
 
     ax = axes[2]
-    kls = ["0.06", "0.12", "0.20"]
+    kls = ["0.06", "0.12", "0.2"]
+    kl_labels = ["0.06", "0.12", "0.20"]
     xk = np.arange(len(kls))
     for i, (ck, cn, col) in enumerate([("normal", "Normal", "#2b6cb0"), ("dropout", "Drop-1", "#dd6b20"), ("obs_noise_0.2", "Noise 0.2", "#2f855a")]):
         vals = [exp3["sensitivity"][k][ck]["team_return"] for k in kls]
         errs = [exp3["sensitivity"][k][ck]["team_return_std"] for k in kls]
         ax.bar(xk + (i - 1) * 0.25, vals, width=0.24, yerr=errs, capsize=3, color=col, label=cn)
     ax.set_xticks(xk)
-    ax.set_xticklabels([f"$\\delta_{{start}}={k}$" for k in kls])
+    ax.set_xticklabels([f"$\\delta_{{start}}={k}$" for k in kl_labels])
     ax.set_ylabel("Team Return")
     ax.set_title("(c) Hyperparameter Sensitivity")
     ax.grid(axis="y", alpha=0.25)

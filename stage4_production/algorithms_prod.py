@@ -262,6 +262,7 @@ PG_ALGOS = (
     "asra_mappo_noreg",
     "asra_mappo_noriskmix",
     "asra_mappo_fixedreg",
+    "asra_mappo_fault",
 )
 
 
@@ -290,6 +291,7 @@ def train_pg_prod(
     obs_reg_std: float = 0.05,
     wall_obs_eps: float = 0.15,
     wall_act_eps: float = 0.15,
+    p_freeze: float = 0.25,
 ):
     assert algo in PG_ALGOS, f"Unknown PG algo: {algo}"
     np.random.seed(seed)
@@ -300,15 +302,16 @@ def train_pg_prod(
     env = env_cls(num_envs=num_envs, num_agents=num_agents, max_steps=100, seed=seed)
     obs_dim, nbr_dim, state_dim, n_actions = env.obs_dim, env.nbr_dim, env.state_dim, env.n_actions
 
-    is_asra = algo in ("asra_mappo_noreg", "asra_mappo_noriskmix", "asra_mappo_fixedreg")
+    is_asra = algo in ("asra_mappo_noreg", "asra_mappo_noriskmix", "asra_mappo_fixedreg", "asra_mappo_fault")
     is_wall = algo == "wall_mappo"
     is_timedecay = algo == "timedecay_gat_mappo"
-    use_attn = algo in ("gat_mappo", "sr_gat_mappo", "timedecay_gat_mappo", "asra_mappo_noreg", "asra_mappo_noriskmix", "asra_mappo_fixedreg")
+    use_attn = algo in ("gat_mappo", "sr_gat_mappo", "timedecay_gat_mappo", "asra_mappo_noreg", "asra_mappo_noriskmix", "asra_mappo_fixedreg", "asra_mappo_fault")
     use_ln = is_asra
     use_ctde = algo != "srpo"
-    use_adv = algo in ("srpo", "sr_gat_mappo", "timedecay_gat_mappo", "asra_mappo_noreg", "asra_mappo_noriskmix", "asra_mappo_fixedreg")
+    use_adv = algo in ("srpo", "sr_gat_mappo", "timedecay_gat_mappo", "asra_mappo_noreg", "asra_mappo_noriskmix", "asra_mappo_fixedreg", "asra_mappo_fault")
     adaptive_tau = is_asra
-    use_risk_mix = algo in ("asra_mappo_noreg", "asra_mappo_fixedreg")
+    use_risk_mix = algo in ("asra_mappo_noreg", "asra_mappo_fixedreg", "asra_mappo_fault")
+    use_fault_mode = algo == "asra_mappo_fault"
     reg_std = obs_reg_std if algo in ("asra_mappo_noriskmix", "asra_mappo_fixedreg") else 0.0
 
     if use_attn:
@@ -345,8 +348,15 @@ def train_pg_prod(
         if use_adv:
             adv_active = np.random.random(num_envs) < p_adv
             adv_slot = np.random.randint(0, num_agents, size=num_envs)
+            if use_fault_mode:
+                # Dual failure mode: strategic adversary (1-p_freeze) vs silent hardware stall (p_freeze)
+                freeze_active = adv_active & (np.random.random(num_envs) < p_freeze)
+                adv_only_active = adv_active & (~freeze_active)
+            else:
+                freeze_active = np.zeros(num_envs, dtype=bool)
+                adv_only_active = adv_active
         else:
-            adv_active, adv_slot = None, None
+            adv_active, adv_only_active, freeze_active, adv_slot = None, None, None, None
 
         # WALL-MAPPO (ICML 2025): select Wolfpack pair (primary + nearest alive neighbor) per env
         if is_wall:
@@ -384,6 +394,7 @@ def train_pg_prod(
         b_rew = torch.zeros((rollout_len, num_envs, num_agents), device=device)
         b_done = torch.zeros((rollout_len, num_envs), device=device)
         b_is_adv = torch.zeros((rollout_len, num_envs, num_agents), dtype=torch.bool, device=device)
+        b_is_freeze = torch.zeros((rollout_len, num_envs, num_agents), dtype=torch.bool, device=device)
 
         ep_team_r = np.zeros(num_envs, dtype=np.float64)
         finished_r, finished_cov = [], []
@@ -393,6 +404,14 @@ def train_pg_prod(
                 to = torch.from_numpy(obs).to(device)
                 tn = torch.from_numpy(nbr).to(device)
                 tm = torch.from_numpy(mask).to(device)
+                if use_fault_mode and np.any(freeze_active):
+                    # Silent dropout communication mask on stalled sensor slot (self diagonal stays True)
+                    tm = tm.clone()
+                    fe = np.nonzero(freeze_active)[0]
+                    for e_idx in fe:
+                        sl = int(adv_slot[e_idx])
+                        tm[e_idx, :, sl] = False
+                        tm[e_idx, sl, sl] = True
                 ts = torch.from_numpy(st).to(device)
 
                 fo = to.reshape(num_envs * num_agents, obs_dim)
@@ -422,8 +441,9 @@ def train_pg_prod(
                 lm = dm.log_prob(am)
 
                 is_adv_np = np.zeros((num_envs, num_agents), dtype=bool)
-                if use_adv and np.any(adv_active):
-                    ae = np.nonzero(adv_active)[0]
+                is_freeze_np = np.zeros((num_envs, num_agents), dtype=bool)
+                if use_adv and np.any(adv_only_active):
+                    ae = np.nonzero(adv_only_active)[0]
                     is_adv_np[ae, adv_slot[ae]] = True
                     ia_flat = torch.from_numpy(is_adv_np.reshape(-1)).to(device)
                     da = adv_actor.dist(fo_in[ia_flat], fn_in[ia_flat], fm[ia_flat], aid_step[ia_flat])
@@ -431,6 +451,12 @@ def train_pg_prod(
                     la = da.log_prob(aa)
                     am[ia_flat] = aa
                     lm[ia_flat] = la
+                if use_fault_mode and np.any(freeze_active):
+                    fe = np.nonzero(freeze_active)[0]
+                    is_freeze_np[fe, adv_slot[fe]] = True
+                    if_flat = torch.from_numpy(is_freeze_np.reshape(-1)).to(device)
+                    am[if_flat] = 4  # force stay (silent hardware stall)
+                    lm[if_flat] = 0.0
 
                 if use_ctde:
                     st_rep = ts.unsqueeze(1).expand(num_envs, num_agents, state_dim).reshape(-1, state_dim)
@@ -447,6 +473,7 @@ def train_pg_prod(
                 b_logp[t] = lm.view(num_envs, num_agents)
                 b_val[t] = v
                 b_is_adv[t] = torch.from_numpy(is_adv_np).to(device)
+                b_is_freeze[t] = torch.from_numpy(is_freeze_np).to(device)
 
                 (obs, nbr, mask, st), rew, dones, info = env.step(b_act[t].cpu().numpy())
                 b_rew[t] = torch.from_numpy(rew).to(device)
@@ -485,9 +512,10 @@ def train_pg_prod(
         f_adv = adv.reshape(-1)
         f_ret = ret.reshape(-1)
         f_is_adv = b_is_adv.reshape(-1)
+        f_is_freeze = b_is_freeze.reshape(-1)
 
-        # Actor update (exact stored tensors -> zero PPO mismatch!)
-        main_idx = torch.nonzero(~f_is_adv, as_tuple=False).squeeze(-1)
+        # Actor update (non-adversary AND non-frozen samples!)
+        main_idx = torch.nonzero((~f_is_adv) & (~f_is_freeze), as_tuple=False).squeeze(-1)
         ma = f_adv[main_idx]
         ma_n = (ma - ma.mean()) / (ma.std() + 1e-8)
         M = main_idx.numel()
@@ -570,8 +598,8 @@ def train_pg_prod(
 
 
 def build_pg_actor(algo: str, obs_dim: int, nbr_dim: int, num_agents: int, n_actions: int, device: torch.device):
-    is_asra = algo in ("asra_mappo_noreg", "asra_mappo_noriskmix", "asra_mappo_fixedreg")
-    use_attn = algo in ("gat_mappo", "sr_gat_mappo", "timedecay_gat_mappo", "asra_mappo_noreg", "asra_mappo_noriskmix", "asra_mappo_fixedreg")
+    is_asra = algo in ("asra_mappo_noreg", "asra_mappo_noriskmix", "asra_mappo_fixedreg", "asra_mappo_fault")
+    use_attn = algo in ("gat_mappo", "sr_gat_mappo", "timedecay_gat_mappo", "asra_mappo_noreg", "asra_mappo_noriskmix", "asra_mappo_fixedreg", "asra_mappo_fault")
     if use_attn:
         return LocalAttnPolicyID(obs_dim, nbr_dim, num_agents, n_actions, use_layernorm=is_asra).to(device)
     return MLPPolicyID(obs_dim, num_agents, n_actions).to(device)

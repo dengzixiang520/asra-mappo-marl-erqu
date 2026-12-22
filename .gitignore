@@ -22,6 +22,7 @@ env/
 *.hdf5
 checkpoints/
 network_parameter/
+stage4_production/cache/
 
 # Serialized data, arrays & large archives
 *.pkl
