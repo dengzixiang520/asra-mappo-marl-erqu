@@ -35,8 +35,9 @@ network_parameter/
 *.tar.gz
 *.7z
 
-# Paper PDFs (strictly excluded)
+# Paper PDFs (strictly excluded; allow only generated Stage 4 vector figures)
 *.pdf
+!stage4_production/results/fig*.pdf
 
 # Logs & TensorBoard event files
 *.log

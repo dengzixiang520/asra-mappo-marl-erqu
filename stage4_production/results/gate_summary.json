@@ -1,0 +1,233 @@
+{
+  "total_steps": 400000,
+  "seeds": [
+    10,
+    20
+  ],
+  "algos": {
+    "MAPPO": {
+      "train_time_mean_s": 118.88883650302887,
+      "normal": {
+        "team_return": 67.43929905246478,
+        "coverage_rate": 0.8802850675769149,
+        "target_captures": 83.75,
+        "energy_std": 1.2022640820033312,
+        "collision_rate": 0.000390625
+      },
+      "dropout_1": {
+        "team_return": 38.54539234621916,
+        "coverage_rate": 0.807874831345398,
+        "target_captures": 67.140625,
+        "energy_std": 3.481542796993536,
+        "collision_rate": 0.0402734375
+      },
+      "obs_noise_0.2": {
+        "team_return": 46.35773593815975,
+        "coverage_rate": 0.8503939464874566,
+        "target_captures": 77.4375,
+        "energy_std": 0.7471709298419824,
+        "collision_rate": 0.00375
+      },
+      "dropout_noise": {
+        "team_return": 42.01211059640627,
+        "coverage_rate": 0.8263405902381056,
+        "target_captures": 70.296875,
+        "energy_std": 3.9922620432093705,
+        "collision_rate": 0.0204296875
+      },
+      "cross_play": {
+        "team_return": 67.9778926614672,
+        "coverage_rate": 0.8860081393062137,
+        "target_captures": 84.359375,
+        "energy_std": 1.5040710960110326,
+        "collision_rate": 0.000859375
+      },
+      "last_curve": {
+        "step": 400000,
+        "team_return": 66.10093964333646,
+        "coverage_rate": 0.9429853614419699
+      }
+    },
+    "GAT-MAPPO": {
+      "train_time_mean_s": 147.52421581745148,
+      "normal": {
+        "team_return": 72.23406465561129,
+        "coverage_rate": 0.9056166808051057,
+        "target_captures": 91.921875,
+        "energy_std": 1.3280078116740905,
+        "collision_rate": 0.0005078125
+      },
+      "dropout_1": {
+        "team_return": 29.929298642324284,
+        "coverage_rate": 0.8252701096655801,
+        "target_captures": 70.109375,
+        "energy_std": 3.857418301604683,
+        "collision_rate": 0.060000000000000005
+      },
+      "obs_noise_0.2": {
+        "team_return": 46.19078275375068,
+        "coverage_rate": 0.8519414865458383,
+        "target_captures": 77.5625,
+        "energy_std": 0.5895268946861474,
+        "collision_rate": 0.0024609375
+      },
+      "dropout_noise": {
+        "team_return": 45.40148560353555,
+        "coverage_rate": 0.8267794201034122,
+        "target_captures": 72.671875,
+        "energy_std": 4.120159336605635,
+        "collision_rate": 0.0166796875
+      },
+      "cross_play": {
+        "team_return": 72.1327364265453,
+        "coverage_rate": 0.9029072399251163,
+        "target_captures": 91.296875,
+        "energy_std": 1.3092817401854293,
+        "collision_rate": 7.8125e-05
+      },
+      "last_curve": {
+        "step": 400000,
+        "team_return": 68.7201581846457,
+        "coverage_rate": 0.9582779165357351
+      }
+    },
+    "DrIGM-QMIX(TV)": {
+      "train_time_mean_s": 147.87972712516785,
+      "normal": {
+        "team_return": 69.5564078806201,
+        "coverage_rate": 0.8601338070468045,
+        "target_captures": 84.359375,
+        "energy_std": 1.4058034393275558,
+        "collision_rate": 0.0025390625
+      },
+      "dropout_1": {
+        "team_return": 49.13390775513835,
+        "coverage_rate": 0.8205676520825362,
+        "target_captures": 74.3125,
+        "energy_std": 3.566296619106844,
+        "collision_rate": 0.033046875
+      },
+      "obs_noise_0.2": {
+        "team_return": 44.47148556809407,
+        "coverage_rate": 0.8070428855996579,
+        "target_captures": 71.28125,
+        "energy_std": 0.9638056488303375,
+        "collision_rate": 0.0035156249999999997
+      },
+      "dropout_noise": {
+        "team_return": 42.48812615382485,
+        "coverage_rate": 0.7961195153719746,
+        "target_captures": 68.421875,
+        "energy_std": 3.892270882356585,
+        "collision_rate": 0.017734375
+      },
+      "cross_play": {
+        "team_return": 71.08445475215558,
+        "coverage_rate": 0.860698966481723,
+        "target_captures": 85.484375,
+        "energy_std": 1.3708505533345505,
+        "collision_rate": 0.0015625
+      },
+      "last_curve": {
+        "step": 400000,
+        "team_return": 69.01289226033259,
+        "coverage_rate": 0.8956116996705532
+      }
+    },
+    "ASRA-MAPPO(noNoiseReg)": {
+      "train_time_mean_s": 183.92897379398346,
+      "normal": {
+        "team_return": 69.67890821455512,
+        "coverage_rate": 0.8978241284377874,
+        "target_captures": 87.921875,
+        "energy_std": 1.2245721923094608,
+        "collision_rate": 0.00046875000000000004
+      },
+      "dropout_1": {
+        "team_return": 35.4030483373208,
+        "coverage_rate": 0.8245827760663815,
+        "target_captures": 68.109375,
+        "energy_std": 3.6366914358073643,
+        "collision_rate": 0.0458203125
+      },
+      "obs_noise_0.2": {
+        "team_return": 46.71898568305187,
+        "coverage_rate": 0.8457745987549424,
+        "target_captures": 77.390625,
+        "energy_std": 0.6075757458634454,
+        "collision_rate": 0.002578125
+      },
+      "dropout_noise": {
+        "team_return": 43.487813392537646,
+        "coverage_rate": 0.8281682170787826,
+        "target_captures": 70.359375,
+        "energy_std": 4.1346511277918125,
+        "collision_rate": 0.0146484375
+      },
+      "cross_play": {
+        "team_return": 67.81000178621616,
+        "coverage_rate": 0.8921600667270831,
+        "target_captures": 85.953125,
+        "energy_std": 1.1514406703659712,
+        "collision_rate": 0.0016015625000000001
+      },
+      "last_curve": {
+        "step": 400000,
+        "team_return": 63.04672056483105,
+        "coverage_rate": 0.9468085039407015
+      }
+    },
+    "ASRA-MAPPO(fixedNoiseReg)": {
+      "train_time_mean_s": 186.73546707630157,
+      "normal": {
+        "team_return": 67.82414264313411,
+        "coverage_rate": 0.8971849993802608,
+        "target_captures": 87.6875,
+        "energy_std": 1.3164341970117355,
+        "collision_rate": 0.00078125
+      },
+      "dropout_1": {
+        "team_return": 33.310704616247676,
+        "coverage_rate": 0.8295611669938081,
+        "target_captures": 69.015625,
+        "energy_std": 3.8177071469671473,
+        "collision_rate": 0.051015624999999995
+      },
+      "obs_noise_0.2": {
+        "team_return": 45.7310951576801,
+        "coverage_rate": 0.850065656171646,
+        "target_captures": 75.875,
+        "energy_std": 0.6358374138719185,
+        "collision_rate": 0.0026171874999999997
+      },
+      "dropout_noise": {
+        "team_return": 40.87453236198053,
+        "coverage_rate": 0.826361368696671,
+        "target_captures": 68.046875,
+        "energy_std": 4.055574663048583,
+        "collision_rate": 0.016328125
+      },
+      "cross_play": {
+        "team_return": 61.83172030723654,
+        "coverage_rate": 0.8586053822818213,
+        "target_captures": 79.484375,
+        "energy_std": 1.7322800346401466,
+        "collision_rate": 0.0028515625
+      },
+      "last_curve": {
+        "step": 400000,
+        "team_return": 60.24922029697336,
+        "coverage_rate": 0.9353390894830227
+      }
+    }
+  },
+  "selection": {
+    "score_noNoiseReg": 52.61975148273632,
+    "score_fixedNoiseReg": 49.91443901725579,
+    "locked_label": "ASRA-MAPPO(noNoiseReg)",
+    "locked_key": "asra_mappo_noreg",
+    "score_MAPPO": 52.46648611894343,
+    "score_GAT-MAPPO": 53.177673616353424,
+    "score_DrIGM-QMIX(TV)": 55.34687642196659
+  }
+}
